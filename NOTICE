@@ -1,0 +1,28 @@
+Erdős Problem #149 — Strong Chromatic Index Upper Bound 56 for Maximum Degree at Most 6
+Copyright 2026 Roland Toth
+
+Original code, verification scripts, and Lean 4 proofs in this repository are
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party notice:
+
+`upstream/StrongEdgeColouring.lean.txt` and `upstream/149.lean.txt` are verbatim
+reference copies (not imported as Lean dependencies), and `Erdos149/Pinned.lean`
+reproduces the `SimpleGraph.StronglyIndependent`, `SimpleGraph.IsStrongEdgeColoring`,
+and `SimpleGraph.strongChromaticIndex` declarations byte-for-byte from
+google-deepmind/formal-conjectures:
+
+  https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/StrongEdgeColouring.lean
+  Original file SHA-256: 21028cce0983a746ef2d3ed0ef38f9c09244a551490cb5202448ec0e51f3614b
+
+  https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/149.lean
+  Original file SHA-256: 6f8393354fd7b2afb38b11f7e83ace1555038abb584cce67c21399407722249b
+
+  Copyright 2026 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
+
+Modifications: `Erdos149/Pinned.lean` omits the `module` wrapper, narrows imports
+to `Mathlib.Combinatorics.SimpleGraph.Finite` and `Mathlib.Order.Lattice.Nat`, and
+retains only the three core `SimpleGraph` definitions verbatim without `sorry`
+declarations; auxiliary lemmas and open conjecture statements from the upstream
+files are omitted from the Lean modules.
