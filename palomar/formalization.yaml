@@ -6,12 +6,15 @@ version: "v0.4"
 project:
   name: "Strong Chromatic Index at Most 56 for All Graphs of Maximum Degree at Most 6 (Erdős Problem #149)"
   description: >-
-    Lean 4 formalization proving unconditionally that every finite simple graph G
-    of maximum degree at most 6 satisfies G.strongChromaticIndex <= 56
-    (Erdos149.degree_six), with no connectivity, girth, density, bipartiteness, or
-    triangle-freeness hypotheses. This strictly improves the unrestricted upper bound
-    from 57 (Runze Wang, arXiv:2609.33945, September 2026) to 56 for Erdős Problem #149
-    (the Erdős–Nešetřil strong chromatic index conjecture). Core definitions match
+    Independent, self-contained Lean 4 kernel-verified formalization proving
+    unconditionally that every finite simple graph G of maximum degree at most 6
+    satisfies G.strongChromaticIndex <= 56 (Erdos149.degree_six), with no
+    connectivity, girth, density, bipartiteness, or triangle-freeness hypotheses.
+    This strictly improves the September 2026 arXiv bound of 57 (Runze Wang,
+    arXiv:2609.33945) and is machine-checked in Lean 4 on standard axioms only,
+    alongside Tomás Correia's 19 December 2026 Zenodo preprint
+    (https://zenodo.org/records/25408224, prose + Python suite, proof-assistant
+    formalization pending) claiming <= 55 at Δ <= 6. Core definitions match
     google-deepmind/formal-conjectures StrongEdgeColouring.lean at commit
     ecc6eb8fff91580c0a16ad135adae1d1323b2c35 byte-for-byte. The conjectured value 45
     at Δ = 6 and the general Erdős–Nešetřil conjecture remain open.
@@ -53,6 +56,18 @@ sources:
     location: "https://arxiv.org/abs/2609.33945"
     relationship: "background"
     author_endorsement: "not-contacted"
+  - title: "Explicit Finite-Degree Bounds for the Strong Chromatic Index of General and Bipartite Graphs"
+    contributors:
+      - name: "Tomás Correia"
+        role: "author"
+    type: "paper"
+    location: "https://zenodo.org/records/25408224"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      19 December 2026 prose preprint + Python verification suite (proof-assistant
+      formalization pending) claiming chi'_s(G) <= min(2d^2 - 3d + 1_{d<=16},
+      floor(191 d^2 / 100)) for d >= 5 (specifically 36 at d=5, 55 at d=6, 78 at d=7).
   - title: "On strong edge-coloring of graphs with maximum degree 6"
     contributors:
       - name: "Xiaolei Lu"
@@ -68,9 +83,10 @@ status:
   scope: >-
     Unconditionally proves G.maxDegree <= 6 -> G.strongChromaticIndex <= 56
     (Erdos149.degree_six) for all finite simple graphs G with zero extra structural
-    hypotheses, improving the unrestricted Δ <= 6 upper bound from 57 to 56. Does not
-    prove the conjectured bound 45 for Δ = 6 or the general Erdős–Nešetřil conjecture
-    erdos_149, both of which remain open.
+    hypotheses in Lean 4 (strictly improving the arXiv:2609.33945 bound of 57,
+    alongside Zenodo 25408224's prose claim of 55). Does not prove the conjectured
+    bound 45 for Δ = 6 or the general Erdős–Nešetřil conjecture erdos_149, both of
+    which remain open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]

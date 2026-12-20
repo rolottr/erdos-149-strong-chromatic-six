@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Strong Chromatic Index at Most 56 for All Graphs of Maximum Degree at Most 6 (Erdős Problem #149)"
 type: software
-version: "0.1.0"
+version: "0.1.1"
 date-released: "2026-12-20"
 license: "Apache-2.0"
 repository-code: "https://github.com/rolottr/erdos-149-strong-chromatic-six"
@@ -11,12 +11,14 @@ authors:
     family-names: "Toth"
     alias: "rolottr"
 abstract: >-
-  Lean 4 kernel-verified proof that every finite simple graph G of maximum degree
-  at most 6 has strong chromatic index at most 56 (Erdos149.degree_six), with zero
-  extra structural hypotheses. This strictly improves Runze Wang's September 2026
-  unrestricted upper bound of 57 (arXiv:2609.33945, which had improved 60) toward
-  the Erdős–Nešetřil conjecture (Erdős Problem #149), whose conjectured tight bound
-  at Δ = 6 is 45. Definitions match google-deepmind/formal-conjectures
+  Independent, self-contained Lean 4 kernel-verified proof that every finite simple
+  graph G of maximum degree at most 6 has strong chromatic index at most 56
+  (Erdos149.degree_six), with zero extra structural hypotheses and standard axioms
+  only. This strictly improves Runze Wang's September 2026 arXiv bound of 57
+  (arXiv:2609.33945, which had improved 60) toward the Erdős–Nešetřil conjecture
+  (Erdős Problem #149), alongside Tomás Correia's 19 December 2026 Zenodo preprint
+  (doi:10.5281/zenodo.25408224, prose + Python suite, proof-assistant formalization
+  pending) claiming 55 at Δ = 6. Definitions match google-deepmind/formal-conjectures
   (StrongEdgeColouring.lean at commit ecc6eb8fff91580c0a16ad135adae1d1323b2c35)
   byte-for-byte. The conjectured value 45 at Δ = 6 and the full Erdős–Nešetřil
   conjecture remain open.
