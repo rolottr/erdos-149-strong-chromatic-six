@@ -1,4 +1,16 @@
-import Erdos149.Square
+module
+
+public import Erdos149.Square
+
+/-!
+# Fan (Erdős Problem #149)
+
+`Fan`, `outside`, `remote`, `wings`, `limit`, `residual`, `fresh`, and the fan bound
+`fan_bound` on the remote conflicts of a wing.
+-/
+
+@[expose] public section
+
 namespace Erdos149
 open Finset SimpleGraph
 variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
@@ -128,3 +140,5 @@ theorem fan_bound (H : Fan C d T) (ha : a ∈ T) (hx : x ∈ outside G T a) :
     ⟨y,mem_erase.mpr ⟨((G.mem_neighborFinset _ _).mp (mem_erase.mp hy).2).ne.symm,h⟩,
       mem_filter.mpr ⟨ee,ye⟩⟩)⟩
 end Erdos149
+
+end

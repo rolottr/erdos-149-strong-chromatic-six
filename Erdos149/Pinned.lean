@@ -13,8 +13,23 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Order.Lattice.Nat
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Order.Lattice.Nat
+
+/-!
+# Pinned (Erdős Problem #149)
+
+The upstream definitions `SimpleGraph.StronglyIndependent`, `SimpleGraph.IsStrongEdgeColoring` and
+`SimpleGraph.strongChromaticIndex`, copied word for word from
+`FormalConjecturesForMathlib/Combinatorics/SimpleGraph/StrongEdgeColouring.lean` of
+google-deepmind/formal-conjectures at commit `ecc6eb8fff91580c0a16ad135adae1d1323b2c35` (see
+`NOTICE` and `scripts/check_upstream.py`). `Challenge.lean` repeats the three definitions.
+-/
+
+@[expose] public section
+
 -- StrongEdgeColouring.lean at ecc6eb8fff91580c0a16ad135adae1d1323b2c35
 open Finset
 
@@ -38,3 +53,5 @@ colouring of `G`. -/
 noncomputable def strongChromaticIndex : ℕ :=
   sInf {k : ℕ | ∃ c : G.edgeSet → Fin k, G.IsStrongEdgeColoring c}
 end SimpleGraph
+
+end

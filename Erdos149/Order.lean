@@ -1,4 +1,18 @@
-import Erdos149.Stars
+module
+
+public import Erdos149.Stars
+
+/-!
+# Order (Erdős Problem #149)
+
+`RegularSet` and the BFS peeling theorem `order_extend`: with `(2d - 3)d + m < k`, a partial
+colouring of a matching `P` extends over every edge set whose regular vertex sets contain a root.
+`irregular` (generic `d`, `k`) and `six_irregular_thm`, the public theorem
+`Erdos149.six_irregular` of `Solution.lean`; `seven_irregular` is the same at `d = 7`.
+-/
+
+@[expose] public section
+
 namespace Erdos149
 open Finset SimpleGraph
 variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
@@ -81,9 +95,11 @@ theorem irregular (hd : G.maxDegree ≤ d) (lo : 2 ≤ d) (room : (2*d-3)*d < k)
     (empty_subset _) (by simp [star]) (by simp [Good])
   exact to_index b hb
 
-theorem six_irregular (hd : G.maxDegree ≤ 6) (irr : ∀ T, ¬ RegularSet G 6 T) :
+theorem six_irregular_thm (hd : G.maxDegree ≤ 6) (irr : ∀ T, ¬ RegularSet G 6 T) :
     G.strongChromaticIndex ≤ 56 := irregular hd (by decide) (by decide) irr
 
 theorem seven_irregular (hd : G.maxDegree ≤ 7) (irr : ∀ T, ¬ RegularSet G 7 T) :
     G.strongChromaticIndex ≤ 79 := irregular hd (by decide) (by decide) irr
 end Erdos149
+
+end

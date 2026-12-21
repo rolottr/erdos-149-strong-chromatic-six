@@ -1,4 +1,17 @@
-import Erdos149.Pinned
+module
+
+public import Erdos149.Pinned
+
+/-!
+# Greedy (Erdős Problem #149)
+
+Partial valid colourings (`Good`), conflict sets (`blocked`), greedy extension and peeling
+(`extend`, `peel`), and the passage from a peelable edge set to `G.strongChromaticIndex`
+(`to_index`, `degree_six_of_thin`).
+-/
+
+@[expose] public section
+
 namespace Erdos149
 open Finset SimpleGraph
 open scoped Classical
@@ -56,6 +69,7 @@ theorem peel (G : SimpleGraph V) (E : Finset (Sym2 V))
       (lt_of_le_of_lt (card_image_le.trans (card_le_card sub)) (by omega))
     exact ⟨d,by rwa [insert_erase he] at hd⟩
 
+omit [DecidableEq V] in
 theorem to_index [Fintype V] [DecidableRel G.Adj]
     (c : Sym2 V → Fin k) (hc : Good G G.edgeFinset c) :
     G.strongChromaticIndex ≤ k := by
@@ -70,3 +84,5 @@ theorem degree_six_of_thin [Fintype V] [DecidableRel G.Adj]
   obtain ⟨c,hc⟩ := peel G G.edgeFinset thin
   exact to_index c hc
 end Erdos149
+
+end

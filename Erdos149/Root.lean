@@ -1,4 +1,16 @@
-import Erdos149.Deficit
+module
+
+public import Erdos149.Deficit
+
+/-!
+# Root (Erdős Problem #149)
+
+`spokes` and `regular_root`: for a `d`-regular component with a root `v`, a precoloured
+branch matching with the stated savings extends to the whole component.
+-/
+
+@[expose] public section
+
 namespace Erdos149
 open Finset SimpleGraph
 variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
@@ -67,3 +79,5 @@ theorem regular_root (hd : G.maxDegree ≤ d) (lo : 2 ≤ d) (room : (2*d-3)*d +
     (rooted cv sub miss) inc matchingP valid see budget
   rwa [show E ∪ R = localEdges C from sdiff_union_of_subset rs] at h
 end Erdos149
+
+end

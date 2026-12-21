@@ -1,5 +1,18 @@
-import Erdos149.Greedy
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Erdos149.Greedy
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+/-!
+# Stars (Erdős Problem #149)
+
+Conflict centres of an edge (`centers`), the stars of a vertex in an edge set (`star`), the
+cover of the conflict set (`cover`) and its size bounds (`size_centers`, `stars_bound`,
+`conflict_bound`, `missing_star`).
+-/
+
+@[expose] public section
+
 namespace Erdos149
 open Finset SimpleGraph
 open scoped Classical
@@ -75,3 +88,5 @@ lemma missing_star (sub : S ⊆ G.edgeFinset) (hd : G.maxDegree ≤ d)
   rw [card_erase_of_mem (show u ∈ D from hu)] at b
   exact (card_le_card (h.trans h')).trans ((card_union_le _ _).trans (Nat.add_le_add_right b _))
 end Erdos149
+
+end

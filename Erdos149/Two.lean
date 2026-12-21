@@ -1,4 +1,16 @@
-import Erdos149.Girth
+module
+
+public import Erdos149.Girth
+
+/-!
+# Two (Erdős Problem #149)
+
+`hits`, `mass`, and `two`: a triangle-free graph on `I` is 2-colourable when `|I| ≤ 4` or
+its mass is below `10`.
+-/
+
+@[expose] public section
+
 namespace Erdos149
 open Finset SimpleGraph
 variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
@@ -10,13 +22,16 @@ def hits (G : SimpleGraph V) [DecidableRel G.Adj] (I : Finset V) (f : V → V) (
 def mass (G : SimpleGraph V) [DecidableRel G.Adj] (I : Finset V) (f : V → V) :=
   ∑ i ∈ I, hits G I f (f i)
 
+omit [Fintype V] [DecidableEq V] in
 lemma hits_card (x : V) : hits G I f x = (I.filter fun j => G.Adj x (f j)).card := by
   simp [hits,← sum_filter]
 
+omit [Fintype V] [DecidableEq V] in
 lemma mass_mono {J : Finset V} (sub : J ⊆ I) : mass G J f ≤ mass G I f := by
   apply le_trans _ (sum_le_sum_of_subset sub : ∑ i ∈ J, hits G I f (f i) ≤ mass G I f)
   exact sum_le_sum fun i _ => sum_le_sum_of_subset sub
 
+omit [Fintype V] in
 theorem two (tri : ∀ i ∈ I, ∀ j ∈ I, ∀ l ∈ I,
       G.Adj (f i) (f j) → G.Adj (f i) (f l) → ¬ G.Adj (f j) (f l))
     (small : I.card ≤ 4 ∨ mass G I f < 10) :
@@ -81,3 +96,5 @@ theorem two (tri : ∀ i ∈ I, ∀ j ∈ I, ∀ l ∈ I,
     exact xy.ne (congrArg f (card_le_one.mp few x
       (mem_sdiff.mpr ⟨mem_erase.mpr ⟨xi,hx⟩,xn⟩) y (mem_sdiff.mpr ⟨mem_erase.mpr ⟨yi,hy⟩,yn⟩)))
 end Erdos149
+
+end

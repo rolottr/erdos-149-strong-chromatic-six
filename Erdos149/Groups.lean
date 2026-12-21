@@ -1,4 +1,16 @@
-import Erdos149.Exchange
+module
+
+public import Erdos149.Exchange
+
+/-!
+# Groups (Erdős Problem #149)
+
+`demand` and `groups`: the Hall-type demand of the shared-neighbour deficits, and private
+branch subsets of size at least `r - 1`.
+-/
+
+@[expose] public section
+
 namespace Erdos149
 open Finset SimpleGraph
 variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
@@ -74,3 +86,5 @@ lemma groups (reg : ∀ x, G.connectedComponentMk x = C → G.degree x = d)
   intro i hi j hj ne x hx xj
   exact (mem_sdiff.mp hx).2 (witness i j x (ss (ij hj)) ne (mem_sdiff.mp hx).1 xj)
 end Erdos149
+
+end

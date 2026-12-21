@@ -1,3 +1,5 @@
+module
+
 /-
 Declaration dump for tools/release_check.py decls. Run by the release check as
 
@@ -50,7 +52,8 @@ def argOf (args : List String) (flag : String) : Option String :=
 
 def oneLine (s : String) : String := s.map fun c => if c == '\n' || c == '\t' then ' ' else c
 
-unsafe def main (args : List String) : IO UInt32 := do
+-- `main` is public only so that `lean --run` finds it; nothing else here needs to be visible.
+public unsafe def main (args : List String) : IO UInt32 := do
   let sysroot ← findSysroot
   let projectPaths : System.SearchPath := System.SearchPath.parse ((argOf args "--path").getD "")
   searchPathRef.set ((← getBuiltinSearchPath sysroot) ++ projectPaths)

@@ -1,10 +1,23 @@
-import Erdos149.Two
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Erdos149.Two
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+/-!
+# Exchange (Erdős Problem #149)
+
+`optimum` and `few_edges`: a selection minimising the induced mass, and the bound
+`m * mass ≤ |I| (d - 1)` on it.
+-/
+
+@[expose] public section
+
 namespace Erdos149
 open Finset SimpleGraph
 variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
   {I J : Finset V} {f : V → V} {W : V → Finset V} {m d : ℕ}
 
+omit [Fintype V] in
 lemma mass_erase {i : V} (hi : i ∈ I) :
     mass G I f = mass G (I.erase i) f + 2 * hits G (I.erase i) f (f i) := by
   let S := I.erase i
@@ -14,11 +27,11 @@ lemma mass_erase {i : V} (hi : i ∈ I) :
     apply sum_congr rfl
     intro j _
     by_cases h : G.Adj (f j) (f i)
-    · rw [if_pos h,if_pos h.symm]
-    rw [if_neg h,if_neg (mt Adj.symm h)]
+    · rw [ite_eq_left h,ite_eq_left h.symm]
+    rw [ite_eq_right h,ite_eq_right (mt Adj.symm h)]
   unfold mass
   rw [← sum_erase_add _ _ hi]
-  simp only [step,sum_add_distrib,if_neg (G.loopless.irrefl (f i)),Nat.add_zero]
+  simp only [step,sum_add_distrib,ite_eq_right (G.loopless.irrefl (f i)),Nat.add_zero]
   rw [swap]
   change (mass G S f + hits G S f (f i)) + hits G S f (f i) = mass G S f + 2 * hits G S f (f i)
   omega
@@ -65,7 +78,7 @@ lemma optimum (avail : ∀ i ∈ I, (W i).Nonempty) :
   exact le_trans (show hits G (I.erase i) f (f i) ≤ hits G (I.erase i) f x by omega)
     (sum_le_sum_of_subset (erase_subset _ _))
 
-theorem few_edges {v : V} (hd : G.maxDegree ≤ d) (sub : I ⊆ G.neighborFinset v)
+theorem few_edges {v : V} (hd : G.maxDegree ≤ d) (_sub : I ⊆ G.neighborFinset v)
     (size : ∀ i ∈ I, m ≤ (W i).card) (pos : 0 < m)
     (inside : ∀ i ∈ I, W i ⊆ branch G v i)
     (priv : ∀ i ∈ I, ∀ j ∈ I, i ≠ j → ∀ x ∈ W i, ¬ G.Adj x j)
@@ -104,3 +117,5 @@ theorem few_edges {v : V} (hd : G.maxDegree ≤ d) (sub : I ⊆ G.neighborFinset
       rw [sum_comm]
       simpa only [sum_const,smul_eq_mul] using sum_le_sum col
 end Erdos149
+
+end

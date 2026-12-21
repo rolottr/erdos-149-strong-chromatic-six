@@ -2,19 +2,21 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Strong Chromatic Index at Most 56 for All Graphs of Maximum Degree at Most 6 (Erdős Problem #149)"
 type: software
-version: "0.1.1"
-date-released: "2026-12-20"
+version: "0.2.0"
+date-released: "2026-12-21"
 license: "Apache-2.0"
 repository-code: "https://github.com/rolottr/erdos-149-strong-chromatic-six"
 authors:
-  - given-names: "Roland"
-    family-names: "Toth"
+  - given-names: "Nicolas Fernando"
+    family-names: "Martini"
+    email: nmartini.dev@gmail.com
     alias: "rolottr"
 abstract: >-
   Independent, self-contained Lean 4 kernel-verified proof that every finite simple
   graph G of maximum degree at most 6 has strong chromatic index at most 56
   (Erdos149.degree_six), with zero extra structural hypotheses and standard axioms
-  only. This strictly improves Runze Wang's September 2026 arXiv bound of 57
+  only. The ten headline theorems are stated in Challenge.lean and proved in
+  Solution.lean (version 0.2.0, Lean and Mathlib v4.37.0) for registry submission. This strictly improves Runze Wang's September 2026 arXiv bound of 57
   (arXiv:2609.33945, which had improved 60) toward the Erdős–Nešetřil conjecture
   (Erdős Problem #149), alongside Tomás Correia's 19 December 2026 Zenodo preprint
   (doi:10.5281/zenodo.25408224, prose + Python suite, proof-assistant formalization

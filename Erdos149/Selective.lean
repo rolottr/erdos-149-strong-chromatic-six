@@ -1,4 +1,16 @@
-import Erdos149.Reserve
+module
+
+public import Erdos149.Reserve
+
+/-!
+# Selective (Erdős Problem #149)
+
+`PairDK`, `tightAt`, `select_at`, and `triangle_lists`: the monochromatic pair at a
+tight triangle vertex and the wing list sizes it yields.
+-/
+
+@[expose] public section
+
 namespace Erdos149
 open Finset SimpleGraph
 variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
@@ -117,3 +129,5 @@ theorem triangle_lists (H : Fan C d T) (dk : PairDK d k) :
   rw [mem_singleton.mp h]
   exact enough _ sy
 end Erdos149
+
+end

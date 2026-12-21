@@ -1,5 +1,18 @@
-import Erdos149.Finish
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+module
+
+public import Erdos149.Finish
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+
+/-!
+# Components (Erdős Problem #149)
+
+`localEdges` of a connected component, `all_components`, and `regular_reduction_thm`, the
+public theorem `Erdos149.regular_reduction` of `Solution.lean`: when `(2d - 3)d < k`, it
+suffices to colour every `d`-regular component.
+-/
+
+@[expose] public section
+
 namespace Erdos149
 open Finset SimpleGraph
 open scoped Classical
@@ -47,6 +60,7 @@ lemma all_components (local_ok : ∀ C : G.ConnectedComponent,
     exact same
   exact ⟨fun h => diff (congrArg _ h),fun h => diff (ConnectedComponent.sound h.reachable)⟩
 
+omit [DecidableEq V] in
 lemma regular_closed {T : Set V} (reg : RegularSet G d T) {x y : V}
     (hx : x ∈ T) (eq : G.connectedComponentMk x = G.connectedComponentMk y) : y ∈ T := by
   have h := (G.reachable_iff_reflTransGen _ _).mp (ConnectedComponent.exact eq)
@@ -66,7 +80,7 @@ lemma rooted {C : G.ConnectedComponent} {v : V} (cv : G.connectedComponentMk v =
   intro e he xe
   exact (vt (regular_closed reg hx (((local_mem.mp (sub he)).2 x xe).trans cv.symm))).elim
 
-theorem regular_reduction (hd : G.maxDegree ≤ d) (lo : 2 ≤ d) (room : (2*d-3)*d < k)
+theorem regular_reduction_thm (hd : G.maxDegree ≤ d) (lo : 2 ≤ d) (room : (2*d-3)*d < k)
     (solve : ∀ C : G.ConnectedComponent, (∀ x, G.connectedComponentMk x = C → G.degree x = d) →
       ∃ c : Sym2 V → Fin k, Good G (localEdges C) c) : G.strongChromaticIndex ≤ k := by
   apply all_components
@@ -84,3 +98,5 @@ theorem regular_reduction (hd : G.maxDegree ≤ d) (lo : 2 ≤ d) (room : (2*d-3
     hd lo room (fun _ he => (local_mem.mp he).1) roots (empty_subset _) (by simp [star]) (by simp [Good])
   exact ⟨b,hb⟩
 end Erdos149
+
+end

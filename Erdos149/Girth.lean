@@ -1,10 +1,23 @@
-import Erdos149.Paint
+module
+
+public import Erdos149.Paint
+
+/-!
+# Girth (Erdős Problem #149)
+
+`girth_component_thm` and `six_girth_thm`, the public theorems `Erdos149.girth_component`
+and `Erdos149.six_girth` of `Solution.lean`: components of girth at least five are
+`k`-edge-colourable when `(d-1)(d-1) + (d-1)d + 1 ≤ k`; at `d = 6`, `k = 56`.
+-/
+
+@[expose] public section
+
 namespace Erdos149
 open Finset SimpleGraph
 variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
   {C : G.ConnectedComponent} {d k : ℕ}
 
-theorem girth_component (hd : G.maxDegree ≤ d) (lo : 3 ≤ d) (room : (2*d-3)*d + 1 < k)
+theorem girth_component_thm (hd : G.maxDegree ≤ d) (lo : 3 ≤ d) (room : (2*d-3)*d + 1 < k)
     (bound : (d-1)*(d-1) + (d-1)*d + 1 ≤ k)
     (reg : ∀ x, G.connectedComponentMk x = C → G.degree x = d)
     (tri : NoTri C) (sq : NoSquare C) :
@@ -49,8 +62,10 @@ theorem girth_component (hd : G.maxDegree ≤ d) (lo : 3 ≤ d) (room : (2*d-3)*
   have b : J.card ≤ I.card := card_le_card sub
   exact ⟨w,hw,by omega⟩
 
-theorem six_girth (hd : G.maxDegree ≤ 6)
+theorem six_girth_thm (hd : G.maxDegree ≤ 6)
     (h : ∀ C : G.ConnectedComponent, NoTri C ∧ NoSquare C) : G.strongChromaticIndex ≤ 56 :=
-  regular_reduction hd (by decide) (by decide) fun C reg =>
-    girth_component hd (by decide) (by decide) (by decide) reg (h C).1 (h C).2
+  regular_reduction_thm hd (by decide) (by decide) fun C reg =>
+    girth_component_thm hd (by decide) (by decide) (by decide) reg (h C).1 (h C).2
 end Erdos149
+
+end

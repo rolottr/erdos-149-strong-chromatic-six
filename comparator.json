@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos149.degree_six",
+    "Erdos149.regular_reduction",
+    "Erdos149.six_irregular",
+    "Erdos149.six_girth",
+    "Erdos149.girth_component",
+    "Erdos149.six_no_triangle",
+    "Erdos149.six_triangle_free",
+    "Erdos149.fan_exists",
+    "Erdos149.spoke_complete",
+    "Erdos149.triangle_component"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

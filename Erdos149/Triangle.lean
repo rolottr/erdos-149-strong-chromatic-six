@@ -1,10 +1,23 @@
-import Erdos149.Selective
+module
+
+public import Erdos149.Selective
+
+/-!
+# Triangle (Erdős Problem #149)
+
+`spoke_complete_thm`, `triangle_component_thm` and `fan_exists_thm`, the public theorems
+`Erdos149.spoke_complete`, `Erdos149.triangle_component` and `Erdos149.fan_exists` of
+`Solution.lean`, with the completion lemma `add_light`.
+-/
+
+@[expose] public section
+
 namespace Erdos149
 open Finset SimpleGraph
 variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
   {C : G.ConnectedComponent} {d k : ℕ} {a x : V} {T : Finset V}
 
-theorem spoke_complete (H : Fan C d T) (dk : PairDK d k) :
+theorem spoke_complete_thm (H : Fan C d T) (dk : PairDK d k) :
     ∃ c : Sym2 V → Fin k, Good G (remote C T ∪ wings G T) c := by
   obtain ⟨c,hc,L,lw,sz,large⟩ := triangle_lists H dk
   have cap := wings_size H
@@ -27,6 +40,7 @@ theorem spoke_complete (H : Fan C d T) (dk : PairDK d k) :
   unfold limit at b
   rcases dk with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> omega
 
+omit [Fintype V] [DecidableRel G.Adj] in
 lemma add_light {E F : Finset (Sym2 V)} (sub : E ⊆ F)
     (painted : ∃ c : Sym2 V → Fin k, Good G E c)
     (light : ∀ e ∈ F, e ∉ E → (blocked G F e).card < k) :
@@ -48,14 +62,14 @@ lemma add_light {E F : Finset (Sym2 V)} (sub : E ⊆ F)
     rw [insert_erase he] at hc
     exact ⟨c,hc⟩
 
-theorem triangle_component (H : Fan C d T) (dk : PairDK d k) :
+theorem triangle_component_thm (H : Fan C d T) (dk : PairDK d k) :
     ∃ c : Sym2 V → Fin k, Good G (localEdges C) c := by
   have sub : remote C T ∪ wings G T ⊆ localEdges C := by
     refine union_subset (filter_subset _ _) ?_
     intro e he
     obtain ⟨a,ha,x,hx,rfl⟩ := wing_mem.mp he
     exact local_adj (H.ct a ha) (outer hx).1
-  apply add_light sub (spoke_complete H dk)
+  apply add_light sub (spoke_complete_thm H dk)
   intro e he miss
   have touch : ∃ a ∈ T, a ∈ e := by
     by_contra fail
@@ -84,7 +98,7 @@ theorem triangle_component (H : Fan C d T) (dk : PairDK d k) :
     (Nat.mul_le_mul_right d small))).trans_lt
   rcases dk with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> decide
 
-theorem fan_exists (hd : G.maxDegree ≤ d) (lo : 6 ≤ d)
+theorem fan_exists_thm (hd : G.maxDegree ≤ d) (lo : 6 ≤ d)
     (reg : ∀ x, G.connectedComponentMk x = C → G.degree x = d) (tri : ¬ NoTri C) :
     ∃ T, Fan C d T := by
   unfold NoTri at tri
@@ -103,3 +117,5 @@ theorem fan_exists (hd : G.maxDegree ≤ d) (lo : 6 ≤ d)
   rcases hi with rfl|rfl|rfl <;> rcases hj with rfl|rfl|rfl <;>
     first | contradiction | assumption | exact ax.symm | exact ay.symm | exact xy.symm
 end Erdos149
+
+end

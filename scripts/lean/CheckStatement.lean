@@ -1,31 +1,35 @@
-import Erdos149.Six
-import Lean
+module
+
+public import Solution
 
 /-!
-Out-of-band statement check: confirms that `Erdos149.degree_six` is a theorem whose
-kernel type is definitionally equal to the exact unrestricted Δ ≤ 6 strong chromatic
-index statement:
+Out-of-band statement check: confirms in the Lean kernel that `Erdos149.degree_six` (declared in
+`Solution.lean` from `degree_six_thm`) is a theorem whose type is definitionally equal to the exact
+unrestricted Δ ≤ 6 strong chromatic index statement:
 
   `∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],`
   `  G.maxDegree ≤ 6 → G.strongChromaticIndex ≤ 56`
+
+The check is made by declarations that the kernel has to accept (not by reading `#print axioms`
+output or by a meta-level `isDefEq`), and `#print axioms` lists the axioms the theorem depends on.
+Run with `lake env lean scripts/lean/CheckStatement.lean` after `lake build Solution`.
 -/
 
-open Lean Meta
-
+/-- The expected statement, written out independently of `Solution.lean` and of `Challenge.lean`. -/
 private def expectedStatement : Prop :=
   ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
     G.maxDegree ≤ 6 → G.strongChromaticIndex ≤ 56
 
--- Direct kernel check: Erdos149.degree_six inhabits expectedStatement verbatim.
+-- Direct kernel check: the stored kernel type of `Erdos149.degree_six` is definitionally equal to
+-- the unfolded `expectedStatement`.
 private example : expectedStatement := Erdos149.degree_six
 
--- Bidirectional definitional-equality check on the compiled kernel declaration.
-#eval show MetaM Unit from do
-  let env ← getEnv
-  let some (.thmInfo decl) := env.find? ``Erdos149.degree_six
-    | throwError "Erdos149.degree_six is missing or not a theorem"
-  let some (.defnInfo exp) := env.find? ``expectedStatement
-    | throwError "expectedStatement missing"
-  unless ← isDefEq decl.type exp.value do
-    throwError "Type mismatch!\n  actual:   {decl.type}\n  expected: {exp.value}"
-  IO.println "STATEMENT_TYPE_CHECK: PASS (Erdos149.degree_six is definitionally equal to expectedStatement)"
+-- The same check with the statement spelled out again, so that it does not go through the
+-- unfolding of `expectedStatement`.
+private example :
+    ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
+      G.maxDegree ≤ 6 → G.strongChromaticIndex ≤ 56 :=
+  Erdos149.degree_six
+
+-- The axioms the theorem depends on: must be a subset of propext, Classical.choice, Quot.sound.
+#print axioms Erdos149.degree_six

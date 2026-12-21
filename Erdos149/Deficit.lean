@@ -1,4 +1,15 @@
-import Erdos149.Components
+module
+
+public import Erdos149.Components
+
+/-!
+# Deficit (Erdős Problem #149)
+
+Branches `branch`, shared neighbours `shared`, and the root deficit bound `root_deficit`.
+-/
+
+@[expose] public section
+
 namespace Erdos149
 open Finset SimpleGraph
 variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
@@ -77,3 +88,5 @@ theorem root_deficit (hd : G.maxDegree ≤ d) (sub : E ⊆ G.edgeFinset)
   have a := (card_le_card cover').trans ((card_union_le _ _).trans (Nat.add_le_add usz card_biUnion_le))
   omega
 end Erdos149
+
+end

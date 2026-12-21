@@ -1,4 +1,15 @@
-import Erdos149.Fan
+module
+
+public import Erdos149.Fan
+
+/-!
+# Reserve (Erdős Problem #149)
+
+`reserve` and `private_fresh`: private neighbours in distinct branches.
+-/
+
+@[expose] public section
+
 namespace Erdos149
 open Finset SimpleGraph
 variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
@@ -62,7 +73,7 @@ lemma reserve (hd : G.maxDegree ≤ d) (casesD : d = 6 ∨ d = 7)
     rw [keep j h,keep l t]
     exact ok.2 j h l t
 
-lemma private_fresh (H : Fan C d T) (ha : a ∈ T) (hx : x ∈ outside G T a)
+lemma private_fresh (H : Fan C d T) (_ha : a ∈ T) (_hx : x ∈ outside G T a)
     {y : V} (hy : y ∈ fresh C T a x d) {j : V} (hj : j ∈ outside G T a) (xj : x ≠ j) :
     ¬ G.Adj y j := by
   intro adj
@@ -76,3 +87,5 @@ lemma private_fresh (H : Fan C d T) (ha : a ∈ T) (hx : x ∈ outside G T a)
   have := H.lo
   omega
 end Erdos149
+
+end

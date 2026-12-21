@@ -1,0 +1,455 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Strong Chromatic Index at Most 56 for All Graphs of Maximum Degree at Most 6 (Erdős Problem #149)"
+  description: >-
+    Erdős Problem #149 is the Erdős–Nešetřil conjecture that every finite
+    simple graph G of maximum degree Δ satisfies sq(G) <= (5/4) Δ², hence
+    sq(G) <= 45 at Δ = 6; it is open and is not claimed. This entry proves in
+    Lean 4 (Mathlib only) the unconditional upper bound sq(G) <= 56 for every
+    finite simple graph G with Δ(G) <= 6, with no connectivity, regularity,
+    girth, density, bipartiteness or triangle-freeness hypothesis
+    (Erdos149.degree_six). Ten statements are compared: degree_six, the main
+    theorem; regular_reduction, which reduces the problem to 6-regular
+    connected components when (2d - 3)d < k; six_irregular, the case of a
+    graph with no 6-regular vertex set; girth_component and six_girth, the
+    case of components without triangles or 4-cycles, where an independent
+    transversal of the six branches gives a monochromatic matching that
+    saves five colours on the root's spokes; six_no_triangle and
+    six_triangle_free, the triangle-free 6-regular case with 4-cycles; and
+    fan_exists, spoke_complete and triangle_component, the case of components
+    with a triangle, where a triangle fan, a remote-conflict bound of
+    (d - 3)(d - 1) + (d - 1)d and a monochromatic pair of remote edges at a
+    tight triangle vertex complete the colouring. The definitions
+    SimpleGraph.StronglyIndependent, SimpleGraph.IsStrongEdgeColoring and
+    SimpleGraph.strongChromaticIndex are those of
+    google-deepmind/formal-conjectures at commit
+    ecc6eb8fff91580c0a16ad135adae1d1323b2c35, byte for byte, and
+    Erdos149.degree_six uses the quantification of its cubic case
+    Erdos149.erdos_149.variants.max_degree_le_three (a statement only in the
+    upstream file) with 6 and 56 in place of 3 and 10. The bound 56
+    improves the bound 57 of Runze Wang (arXiv:2609.33945); Tomás Correia's
+    Zenodo preprint (zenodo:25408224) claims 55 without a formalization. The
+    conjectured bound 45 at Δ = 6 and the general conjecture remain open.
+  authors:
+    - "Nicolas Fernando Martini"
+  responsible_maintainers:
+    - "Nicolas Fernando Martini"
+  contact: "Nicolas Fernando Martini <nmartini.dev@gmail.com>"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C35", "05C70", "68V20"]
+
+sources:
+  - title: "Strong chromatic index at most 56 for graphs of maximum degree at most 6: the proof formalized in this repository"
+    type: "original-proof"
+    relationship: "other"
+    location: "README.md, Erdos149/Pinned.lean to Erdos149/Six.lean, Challenge.lean, Solution.lean"
+    note: >-
+      The informal account is the Mathematical proof section of README.md; the
+      Lean sources hold the proofs (twenty modules under Erdos149/, with the
+      ten compared theorems declared in Solution.lean over their backing
+      theorems). The argument is elementary and self-contained: a
+      component-wise reduction to 6-regular components, a root-and-branch
+      precolouring for the triangle-free case split on the presence of a
+      4-cycle, and a triangle-fan argument with a remote-conflict bound and a
+      monochromatic pair for the case with a triangle. It is ours and is not
+      taken from the sources listed below. The bound 56 strictly improves the
+      bound 57 of Runze Wang listed below; the repository does not import or
+      depend on that paper's proof. The problem itself, including the bound
+      45 at Δ = 6, was not solved in the sources listed (checked on
+      20 December 2026 across teorth/erdosproblems, google-deepmind/
+      formal-conjectures, the Palomar Registry, arXiv, Zenodo, GitHub and web
+      search). This was not a full literature search, so novelty beyond these
+      sources is not established.
+  - title: "Erdős Problem #149"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Jaroslav Nešetřil"
+        role: "problem-proposer"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/149"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Statement of the strong chromatic index problem, attributed to Erdős
+      and Nešetřil (1985) with the references [Er88, p. 81] and [FGST89] of
+      the page, and overview of the known bounds.
+  - title: "Formal Conjectures: FormalConjecturesForMathlib/Combinatorics/SimpleGraph/StrongEdgeColouring.lean and FormalConjectures/ErdosProblems/149.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    type: "other"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/149.lean"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >-
+      Source of the definitions SimpleGraph.StronglyIndependent,
+      SimpleGraph.IsStrongEdgeColoring and SimpleGraph.strongChromaticIndex,
+      pinned at commit ecc6eb8fff91580c0a16ad135adae1d1323b2c35 (file
+      SHA-256 21028cce0983a746ef2d3ed0ef38f9c09244a551490cb5202448ec0e51f3614b
+      for StrongEdgeColouring.lean and
+      6f8393354fd7b2afb38b11f7e83ace1555038abb584cce67c21399407722249b for
+      149.lean), reproduced byte for byte in Erdos149/Pinned.lean (checked by
+      scripts/check_upstream.py). The quantification of the cubic case
+      Erdos149.erdos_149.variants.max_degree_le_three, a statement left with
+      sorry in the upstream file, is the one used by Erdos149.degree_six, with
+      6 and 56 in place of 3 and 10 (a textual comparison, not a Lean proof). The repository does not import
+      formal-conjectures.
+  - title: "Strong edge coloring of graphs with maximum degree 6"
+    contributors:
+      - name: "Runze Wang"
+        role: "author"
+    type: "paper"
+    location: "https://arxiv.org/abs/2609.33945"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves chi'_s(G) <= 57 for every graph G with Δ(G) <= 6 (September
+      2026), improving the previous unrestricted bound of 60. Our entry proves
+      the better bound 56 by its own argument and does not follow this paper.
+  - title: "Explicit Finite-Degree Bounds for the Strong Chromatic Index of General and Bipartite Graphs"
+    contributors:
+      - name: "Tomás Correia"
+        role: "author"
+    type: "paper"
+    location: "https://zenodo.org/records/25408224"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Prose preprint of 19 December 2026 with a Python verification suite
+      (DOI 10.5281/zenodo.25408224, companion repository
+      Toolbloxindex/solved-problems), claiming chi'_s(G) <= min(2d² - 3d +
+      1_{d <= 16}, floor(191 d² / 100)) for d >= 5, in particular 55 at d = 6,
+      with a proof-assistant formalization listed as pending. Not used, not
+      checked by us, and not a formalization.
+  - title: "On strong edge-coloring of graphs with maximum degree 6"
+    contributors:
+      - name: "Xiaolei Lu"
+        role: "author"
+      - name: "Yong-De Feng"
+        role: "author"
+    type: "paper"
+    location: "https://arxiv.org/abs/2612.00031"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves chi'_s(G) <= 45 for graphs with Δ(G) <= 6 under the additional
+      sparsity assumption mad(G) < 26/5 (November 2026). Not used.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/149.lean"
+    relationship: "builds-on"
+    note: >-
+      The definitions of StronglyIndependent, IsStrongEdgeColoring and
+      strongChromaticIndex are reproduced byte for byte and not imported; the
+      open conjecture erdos_149, in particular the bound 45 at Δ = 6, stays
+      open.
+  - id: "https://github.com/methuku-git-hub/erdos-nesetril-lean"
+    relationship: "independent"
+    note: >-
+      Lean 4 formalization of the large-Δ regime of the Erdős–Nešetřil
+      conjecture. Independent of this entry; not imported and not checked by
+      us. It yields no bound for unrestricted Δ <= 6.
+  - id: "https://github.com/James-Software/erdos-149"
+    relationship: "independent"
+    note: >-
+      Lean 4 structural reductions and a gluing theorem for Erdős Problem
+      #149. Independent of this entry; not imported and not checked by us.
+
+status:
+  scope: >-
+    Ten compared theorems: Erdos149.degree_six (sq(G) <= 56 for every finite
+    simple graph G with Δ(G) <= 6), regular_reduction, six_irregular,
+    girth_component, six_girth, six_no_triangle, six_triangle_free,
+    fan_exists, spoke_complete and triangle_component, stated in
+    Challenge.lean and proved in Solution.lean from the backing theorems
+    degree_six_thm (Six.lean), regular_reduction_thm (Components.lean),
+    six_irregular_thm (Order.lean), girth_component_thm and six_girth_thm
+    (Girth.lean), six_no_triangle_thm and six_triangle_free_thm (Square.lean),
+    spoke_complete_thm, triangle_component_thm and fan_exists_thm
+    (Triangle.lean). Zero sorry in Solution.lean and in every file it imports,
+    zero native_decide, standard axioms only; the ten sorry in Challenge.lean
+    are the deliberate statement holes. Twenty further theorems and the
+    supporting lemmas are proved in the twenty project modules and are not
+    part of the Comparator configuration. The result is a partial result: it
+    does not prove the conjectured bound 45 at Δ = 6 or the general
+    Erdős–Nešetřil conjecture erdos_149, both of which remain open, and it
+    claims no bound for Δ >= 7: the generic statements regular_reduction,
+    girth_component, fan_exists, spoke_complete and triangle_component are
+    stated for general d and k and are combined into a complete result at
+    d = 6 only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Codex"
+        - "Gemini"
+        - "GLM 5.4"
+      framework: "Multi-agent Lean 4 formalization workflow set up and supervised by the author"
+      tool_setup: >-
+        AI agents wrote the mathematical argument, the Lean 4 proofs and the
+        Python verification scripts, with local lake builds, leanchecker kernel
+        replay and the out-of-band axiom audit (scripts/lean_gate.py and
+        scripts/lean/GateAudit.lean). Codex sessions did the proof discovery
+        and formalization; Gemini sessions did the blind mathematical review
+        and the blind Lean statement-fidelity audit. A GLM 5.4 session (version
+        0.2.0) ported the project from Lean and Mathlib v4.34.1 to v4.37.0 and
+        to the module system, added the Challenge/Solution pair,
+        comparator.json, the preflight workflow and this file, and corrected
+        the author metadata. The kernel checks, not the agents, are what the
+        results rest on.
+      prompting_notes: >-
+        The work was done in an Erdős-problem campaign by several agents with
+        a coordinating agent. The author set up and supervised the campaign
+        and decided on publication. The Lean proofs and the scripts were
+        written by the agents.
+  notes: >-
+    All proof obligations of Solution.lean and of the twenty files it imports
+    are checked by Lean's kernel. The matching of the three upstream
+    definitions is a byte-for-byte comparison made by scripts/check_upstream.py
+    (SHA-256 digests of the pinned reference copies and of the definition
+    block of Erdos149/Pinned.lean), not a Lean proof.
+
+fidelity:
+  divergences: >-
+    The entry proves sq(G) <= 56 for Δ(G) <= 6, not the conjectured bound 45
+    at Δ = 6 and not the general statement Erdos149.erdos_149; both stay open.
+    Erdos149.degree_six uses the quantification of
+    Erdos149.erdos_149.variants.max_degree_le_three with 6 and 56, and the definitions
+    of the strong chromatic index are reproduced byte for byte from
+    StrongEdgeColouring.lean at commit
+    ecc6eb8fff91580c0a16ad135adae1d1323b2c35. The repository does not bridge
+    the statement to the FormalConjectures environment in Lean; the match is a
+    textual check. The definitions Good, localEdges, RegularSet, NoTri,
+    NoSquare, Fan, outside, remote, wings and PairDK are restated in
+    Challenge.lean rather than imported; the text is identical to the project
+    files. The compared statements fan_exists, spoke_complete and
+    triangle_component are generic in d >= 6 and are only instantiated at
+    (d, k) = (6, 56) and (7, 79) through PairDK; the entry claims the bound 56
+    at Δ <= 6 only.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Gemini (blind mathematical review, blind Lean statement-fidelity audit)"
+    - "Codex (proof development and self-review)"
+  notes: >-
+    Independent blind mathematical review (no objection found) and an
+    independent blind Lean upstream-statement fidelity audit (pass, zero
+    critical or major issues) are recorded for version 0.1.0. Mechanical
+    checks: the upstream byte-for-byte definition check, leanchecker kernel
+    replay of every local module, the out-of-band axiom audit of the ten
+    headline declarations and the explicit kernel definitional-equality check
+    of the type of Erdos149.degree_six (scripts/lean/CheckStatement.lean). The
+    author reviewed the result and authorized publication. The version 0.2.0
+    port to Lean v4.37.0 and the Challenge/Solution pair were checked by the
+    same mechanical gate and by the textual identity check in verify.sh; no
+    separate agent statement check was made of them. No human expert has
+    reviewed the Lean source.
+
+alignment:
+  namespace: "Erdos149"
+  statements:
+    - source: "sq(G) <= 56 for every finite simple graph G with maxDegree <= 6"
+      lean: "Erdos149.degree_six"
+      module: "Solution"
+      status: "proved"
+      note: "Applies degree_six_thm (Erdos149/Six.lean)."
+    - source: "Component-wise reduction to d-regular connected components when (2d - 3)d < k"
+      lean: "Erdos149.regular_reduction"
+      module: "Solution"
+      status: "proved"
+      note: "Applies regular_reduction_thm (Erdos149/Components.lean)."
+    - source: "Strong 56-edge-coloring when no component is 6-regular"
+      lean: "Erdos149.six_irregular"
+      module: "Solution"
+      status: "proved"
+      note: "Applies six_irregular_thm (Erdos149/Order.lean)."
+    - source: "Strong k-edge-coloring for d-regular components (d >= 3) of girth at least 5 when (d-1)(d-1) + (d-1)d + 1 <= k"
+      lean: "Erdos149.girth_component"
+      module: "Solution"
+      status: "proved"
+      note: "Applies girth_component_thm (Erdos149/Girth.lean)."
+    - source: "Strong 56-edge-coloring for Δ <= 6 graphs of girth at least 5"
+      lean: "Erdos149.six_girth"
+      module: "Solution"
+      status: "proved"
+      note: "Applies six_girth_thm (Erdos149/Girth.lean)."
+    - source: "Strong 56-edge-coloring for triangle-free 6-regular components"
+      lean: "Erdos149.six_no_triangle"
+      module: "Solution"
+      status: "proved"
+      note: "Applies six_no_triangle_thm (Erdos149/Square.lean)."
+    - source: "Strong 56-edge-coloring for all triangle-free graphs with Δ <= 6"
+      lean: "Erdos149.six_triangle_free"
+      module: "Solution"
+      status: "proved"
+      note: "Applies six_triangle_free_thm (Erdos149/Square.lean)."
+    - source: "Existence of a triangle fan in any triangle-containing d-regular component (d >= 6)"
+      lean: "Erdos149.fan_exists"
+      module: "Solution"
+      status: "proved"
+      note: "Applies fan_exists_thm (Erdos149/Triangle.lean)."
+    - source: "Completion of the remote-plus-wing coloring around a triangle fan for (d, k) in {(6, 56), (7, 79)}"
+      lean: "Erdos149.spoke_complete"
+      module: "Solution"
+      status: "proved"
+      note: "Applies spoke_complete_thm (Erdos149/Triangle.lean)."
+    - source: "Strong k-edge-coloring for triangle-containing components of max degree d >= 6, for (d, k) in {(6, 56), (7, 79)}"
+      lean: "Erdos149.triangle_component"
+      module: "Solution"
+      status: "proved"
+      note: "Applies triangle_component_thm (Erdos149/Triangle.lean)."
+    - source: "Main theorem (backing theorem of Erdos149.degree_six)"
+      lean: "Erdos149.degree_six_thm"
+      module: "Erdos149.Six"
+      status: "proved"
+    - source: "Reduction to regular components (backing theorem of Erdos149.regular_reduction)"
+      lean: "Erdos149.regular_reduction_thm"
+      module: "Erdos149.Components"
+      status: "proved"
+    - source: "No regular component (backing theorem of Erdos149.six_irregular)"
+      lean: "Erdos149.six_irregular_thm"
+      module: "Erdos149.Order"
+      status: "proved"
+    - source: "Girth component (backing theorem of Erdos149.girth_component)"
+      lean: "Erdos149.girth_component_thm"
+      module: "Erdos149.Girth"
+      status: "proved"
+    - source: "Girth at least five (backing theorem of Erdos149.six_girth)"
+      lean: "Erdos149.six_girth_thm"
+      module: "Erdos149.Girth"
+      status: "proved"
+    - source: "Triangle-free 6-regular component (backing theorem of Erdos149.six_no_triangle)"
+      lean: "Erdos149.six_no_triangle_thm"
+      module: "Erdos149.Square"
+      status: "proved"
+    - source: "Triangle-free graphs (backing theorem of Erdos149.six_triangle_free)"
+      lean: "Erdos149.six_triangle_free_thm"
+      module: "Erdos149.Square"
+      status: "proved"
+    - source: "Fan existence (backing theorem of Erdos149.fan_exists)"
+      lean: "Erdos149.fan_exists_thm"
+      module: "Erdos149.Triangle"
+      status: "proved"
+    - source: "Wings complete (backing theorem of Erdos149.spoke_complete)"
+      lean: "Erdos149.spoke_complete_thm"
+      module: "Erdos149.Triangle"
+      status: "proved"
+    - source: "Triangle component (backing theorem of Erdos149.triangle_component)"
+      lean: "Erdos149.triangle_component_thm"
+      module: "Erdos149.Triangle"
+      status: "proved"
+    - source: "BFS peeling: a good colouring of a matching P extends over E when (2d - 3)d + m < k and every d-regular vertex set of E contains a root"
+      lean: "Erdos149.order_extend"
+      module: "Erdos149.Order"
+      status: "proved"
+    - source: "G.strongChromaticIndex <= k when no d-regular vertex set exists, (2d - 3)d < k"
+      lean: "Erdos149.irregular"
+      module: "Erdos149.Order"
+      status: "proved"
+    - source: "G.strongChromaticIndex <= 79 when no 7-regular vertex set exists"
+      lean: "Erdos149.seven_irregular"
+      module: "Erdos149.Order"
+      status: "proved"
+    - source: "Greedy peeling of an edge set in which every nonempty subset has an edge with at most 55 conflicts"
+      lean: "Erdos149.peel"
+      module: "Erdos149.Greedy"
+      status: "proved"
+    - source: "A good colouring of the edge set bounds G.strongChromaticIndex"
+      lean: "Erdos149.to_index"
+      module: "Erdos149.Greedy"
+      status: "proved"
+    - source: "G.strongChromaticIndex <= 56 when the edge set is peelable with 55 conflicts"
+      lean: "Erdos149.degree_six_of_thin"
+      module: "Erdos149.Greedy"
+      status: "proved"
+    - source: "List-colouring completion of a last set R"
+      lean: "Erdos149.colour_last"
+      module: "Erdos149.Finish"
+      status: "proved"
+    - source: "A precoloured matching inside the conflict set saves its colours"
+      lean: "Erdos149.saved"
+      module: "Erdos149.Finish"
+      status: "proved"
+    - source: "Rooted colouring extension: order_extend followed by colour_last on the spokes"
+      lean: "Erdos149.root_finish"
+      module: "Erdos149.Finish"
+      status: "proved"
+    - source: "Conflict bound at a root spoke: blocked(s(v,w)) + shared(v,w) <= (d-1)(d-1) + (d-1)d"
+      lean: "Erdos149.root_deficit"
+      module: "Erdos149.Deficit"
+      status: "proved"
+    - source: "Regular rooted component: a precoloured branch matching with the stated savings extends to the component"
+      lean: "Erdos149.regular_root"
+      module: "Erdos149.Root"
+      status: "proved"
+    - source: "Completing a partial independent transversal one pick at a time"
+      lean: "Erdos149.finish_picks"
+      module: "Erdos149.Transversal"
+      status: "proved"
+    - source: "Independent transversal of a sparse family of parts of size |I| - 1 in a locally triangle-free graph"
+      lean: "Erdos149.transversal"
+      module: "Erdos149.Transversal"
+      status: "proved"
+    - source: "A triangle-free graph on I with |I| <= 4 or mass < 10 is 2-colourable"
+      lean: "Erdos149.two"
+      module: "Erdos149.Two"
+      status: "proved"
+    - source: "A selection from the parts minimising the induced mass"
+      lean: "Erdos149.optimum"
+      module: "Erdos149.Exchange"
+      status: "proved"
+    - source: "m * mass <= |I| (d - 1) for the minimising selection"
+      lean: "Erdos149.few_edges"
+      module: "Erdos149.Exchange"
+      status: "proved"
+    - source: "Hall-type demand r of the shared-neighbour deficits"
+      lean: "Erdos149.demand"
+      module: "Erdos149.Groups"
+      status: "proved"
+    - source: "Private branch subsets of size at least r - 1 on r + 1 neighbours of the root"
+      lean: "Erdos149.groups"
+      module: "Erdos149.Groups"
+      status: "proved"
+    - source: "A root on a 4-cycle and its demand"
+      lean: "Erdos149.square_demand"
+      module: "Erdos149.Square"
+      status: "proved"
+    - source: "Precoloring r + 1 branch edges with at most two colours"
+      lean: "Erdos149.square_paint"
+      module: "Erdos149.Square"
+      status: "proved"
+    - source: "A wing of a triangle fan has at most (d - 3)(d - 1) + (d - 1)d remote conflicts, and tightness gives fresh private branches"
+      lean: "Erdos149.fan_bound"
+      module: "Erdos149.Fan"
+      status: "proved"
+    - source: "Private neighbours in distinct branches for up to d - 4 picks"
+      lean: "Erdos149.reserve"
+      module: "Erdos149.Reserve"
+      status: "proved"
+    - source: "A monochromatic strongly independent pair of remote edges at a tight triangle vertex"
+      lean: "Erdos149.select_at"
+      module: "Erdos149.Selective"
+      status: "proved"
+    - source: "A colouring of the remote edges and wings with the list sizes they need"
+      lean: "Erdos149.triangle_lists"
+      module: "Erdos149.Selective"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib community, Lean FRO, the Formal Conjectures authors, the
+  maintainers of erdosproblems.com, and the authors of the prior work cited
+  above.

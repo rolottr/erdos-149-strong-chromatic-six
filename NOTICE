@@ -1,5 +1,5 @@
 Erdős Problem #149 — Strong Chromatic Index Upper Bound 56 for Maximum Degree at Most 6
-Copyright 2026 Roland Toth
+Copyright 2026 Nicolas Fernando Martini
 
 Original code, verification scripts, and Lean 4 proofs in this repository are
 licensed under the Apache License, Version 2.0 (see LICENSE).
@@ -21,8 +21,12 @@ google-deepmind/formal-conjectures:
   Copyright 2026 The Formal Conjectures Authors.
   Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
 
-Modifications: `Erdos149/Pinned.lean` omits the `module` wrapper, narrows imports
-to `Mathlib.Combinatorics.SimpleGraph.Finite` and `Mathlib.Order.Lattice.Nat`, and
-retains only the three core `SimpleGraph` definitions verbatim without `sorry`
-declarations; auxiliary lemmas and open conjecture statements from the upstream
-files are omitted from the Lean modules.
+Modifications: `Erdos149/Pinned.lean` adds the `module` header and `public import`,
+narrows imports to `Mathlib.Combinatorics.SimpleGraph.Finite` and
+`Mathlib.Order.Lattice.Nat`, and retains only the three core `SimpleGraph` definitions
+verbatim without `sorry` declarations; auxiliary lemmas and open conjecture statements
+from the upstream files are omitted from the Lean modules. `Challenge.lean` repeats the
+three definitions word for word so that it depends on Mathlib only, and `Solution.lean`
+declares the public theorem `Erdos149.degree_six` (proved from `degree_six_thm` in
+`Erdos149/Six.lean`), whose statement uses the quantification of
+`erdos_149.variants.max_degree_le_three` from `149.lean` with `6` and `56`.

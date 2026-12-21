@@ -1,4 +1,16 @@
-import Erdos149.Root
+module
+
+public import Erdos149.Root
+
+/-!
+# Transversal (Erdős Problem #149)
+
+`Picks`, `bans`, `Sparse`, and the independent-transversal theorem `transversal` for
+sparse families of `|I| - 1` sized parts.
+-/
+
+@[expose] public section
+
 namespace Erdos149
 open Finset SimpleGraph
 variable {V : Type} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
@@ -108,8 +120,8 @@ theorem transversal (sp : Sparse G W I) (size : ∀ i ∈ I, (W i).card + 1 = I.
     obtain ⟨x,hx,ax⟩ := full z hz i ii iz.symm a ha
     obtain ⟨y,hy,ay⟩ := full z hz j ji jz.symm a ha
     let f := fun t => if t = i then x else y
-    have fi : f i = x := if_pos rfl
-    have fj : f j = y := if_neg ij.symm
+    have fi : f i = x := ite_eq_left rfl
+    have fj : f j = y := ite_eq_right ij.symm
     have xy := tri z hz a ha x y ax ay
     have ok : Picks G W {i,j} f := by
       constructor
@@ -149,3 +161,5 @@ theorem transversal (sp : Sparse G W I) (size : ∀ i ∈ I, (W i).card + 1 = I.
     exact free b (mem_filter.mp h).1 (mem_filter.mp h).2
   simp [empty]
 end Erdos149
+
+end

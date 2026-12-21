@@ -1,4 +1,16 @@
-import Erdos149.Transversal
+module
+
+public import Erdos149.Transversal
+
+/-!
+# Paint (Erdős Problem #149)
+
+`NoTri`, `NoSquare`, and `paint`: turning a private, non-adjacent selection of branch
+vertices into a precoloured strongly independent matching of edges.
+-/
+
+@[expose] public section
+
 namespace Erdos149
 open Finset SimpleGraph
 variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
@@ -85,3 +97,5 @@ lemma paint (tri : NoTri C) (cv : G.connectedComponentMk v = C)
     ((G.mem_neighborFinset _ _).mp (sub hj))) sub pick priv g proper
   exact ⟨P,c,h⟩
 end Erdos149
+
+end

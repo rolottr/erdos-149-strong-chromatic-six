@@ -1,4 +1,17 @@
-import Erdos149.Groups
+module
+
+public import Erdos149.Groups
+
+/-!
+# Square (Erdős Problem #149)
+
+`square_demand`, `square_paint`, and `six_no_triangle_thm`, `six_triangle_free_thm`, the
+public theorems `Erdos149.six_no_triangle` and `Erdos149.six_triangle_free` of
+`Solution.lean`: triangle-free `6`-regular components are 56-edge-colourable.
+-/
+
+@[expose] public section
+
 namespace Erdos149
 open Finset SimpleGraph
 variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
@@ -72,11 +85,11 @@ theorem square_paint (hd : G.maxDegree ≤ d) (tri : NoTri C) (cv : G.connectedC
   have := pc.trans ((card_le_card inc).trans card_le_two)
   exact ⟨P,c,near,ma,valid,by omega⟩
 
-theorem six_no_triangle (hd : G.maxDegree ≤ 6)
+theorem six_no_triangle_thm (hd : G.maxDegree ≤ 6)
     (reg : ∀ x, G.connectedComponentMk x = C → G.degree x = 6)
     (tri : NoTri C) : ∃ c : Sym2 V → Fin 56, Good G (localEdges C) c := by
   by_cases sq : NoSquare C
-  · exact girth_component hd (by decide) (by decide) (by decide) reg tri sq
+  · exact girth_component_thm hd (by decide) (by decide) (by decide) reg tri sq
   obtain ⟨v,cv,r,need,hr⟩ := square_demand sq reg
   rcases hr with low|⟨lo,lt,J,ss,nj,deficit⟩
   · refine regular_root (P := ∅) (c := fun _ => (0 : Fin 56)) hd (by decide) (by decide)
@@ -92,7 +105,9 @@ theorem six_no_triangle (hd : G.maxDegree ≤ 6)
   obtain ⟨w,hw,hw'⟩ := need S s h
   exact ⟨w,hw,by omega⟩
 
-theorem six_triangle_free (hd : G.maxDegree ≤ 6) (h : ∀ C : G.ConnectedComponent, NoTri C) :
+theorem six_triangle_free_thm (hd : G.maxDegree ≤ 6) (h : ∀ C : G.ConnectedComponent, NoTri C) :
     G.strongChromaticIndex ≤ 56 :=
-  regular_reduction hd (by decide) (by decide) fun C reg => six_no_triangle hd reg (h C)
+  regular_reduction_thm hd (by decide) (by decide) fun C reg => six_no_triangle_thm hd reg (h C)
 end Erdos149
+
+end

@@ -1,9 +1,22 @@
-import Erdos149.Order
+module
+
+public import Erdos149.Order
+
+/-!
+# Finish (Erdős Problem #149)
+
+List-colouring completion `colour_last`, the colour-saving lemma `saved`, and `root_finish`,
+which extends a colouring of the edges away from a root to all its spokes.
+-/
+
+@[expose] public section
+
 namespace Erdos149
 open Finset SimpleGraph
 variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
   {E P R : Finset (Sym2 V)} {d k m : ℕ}
 
+omit [Fintype V] [DecidableRel G.Adj] in
 theorem colour_last {c : Sym2 V → Fin k} (valid : Good G E c)
     (dis : Disjoint E R)
     (sizes : ∀ S ⊆ R, S.Nonempty →
@@ -36,7 +49,8 @@ theorem colour_last {c : Sym2 V → Fin k} (valid : Good G E c)
     rw [eq] at ha
     exact ⟨a,ha,fun f hf => (keep f (mem_union_left _ hf)).trans (stay f hf)⟩
 
-theorem saved (h : P ⊆ E) (c : Sym2 V → Fin k) (e : Sym2 V)
+omit [Fintype V] [DecidableRel G.Adj] in
+theorem saved (_h : P ⊆ E) (c : Sym2 V → Fin k) (e : Sym2 V)
     (allP : P ⊆ blocked G E e) :
     ((blocked G E e).image c).card + P.card ≤ (blocked G E e).card + (P.image c).card := by
   have sub : (blocked G E e).image c ⊆ ((blocked G E e) \ P).image c ∪ P.image c := by
@@ -72,3 +86,5 @@ theorem root_finish (hd : G.maxDegree ≤ d) (lo : 2 ≤ d) (room : (2*d-3)*d + 
   rw [eq] at t
   exact ⟨e,he,by omega⟩
 end Erdos149
+
+end
