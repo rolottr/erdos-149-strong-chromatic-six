@@ -11,7 +11,10 @@
     "Erdos149.six_triangle_free",
     "Erdos149.fan_exists",
     "Erdos149.spoke_complete",
-    "Erdos149.triangle_component"
+    "Erdos149.triangle_component",
+    "Erdos149.seven_no_triangle",
+    "Erdos149.seven_triangle_free",
+    "Erdos149.degree_seven"
   ],
   "permitted_axioms": [
     "propext",

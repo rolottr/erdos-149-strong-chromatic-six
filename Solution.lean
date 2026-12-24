@@ -1,23 +1,26 @@
 module
 
 public import Erdos149.Six
+public import Erdos149.Seven
 
 /-!
-# Solution: Erdős Problem #149 — strong chromatic index at most 56 for maximum degree at most 6
+# Solution: Erdős Problem #149 — strong chromatic index at most 56 (Δ ≤ 6) and 79 (Δ ≤ 7)
 
-Proves the ten theorems stated in `Challenge.lean`. Each proof is the corresponding theorem of
-the project: `degree_six_thm` (`Erdos149/Six.lean`), `regular_reduction_thm`
+Proves the thirteen theorems stated in `Challenge.lean`. Each proof is the corresponding theorem of
+the project: `degree_six_thm` (`Erdos149/Six.lean`), `degree_seven_thm`, `seven_no_triangle_thm`
+and `seven_triangle_free_thm` (`Erdos149/Seven.lean`), `regular_reduction_thm`
 (`Erdos149/Components.lean`), `six_irregular_thm` (`Erdos149/Order.lean`), `girth_component_thm`
 and `six_girth_thm` (`Erdos149/Girth.lean`), `six_no_triangle_thm` and `six_triangle_free_thm`
 (`Erdos149/Square.lean`), `spoke_complete_thm`, `triangle_component_thm` and `fan_exists_thm`
-(`Erdos149/Triangle.lean`), the last of the twenty modules `Erdos149/Pinned.lean` to
-`Erdos149/Six.lean`. The statements are the same as in `Challenge.lean`, in the same `variable`
-contexts, and the definitions they mention (`SimpleGraph.StronglyIndependent`,
-`SimpleGraph.IsStrongEdgeColoring`, `SimpleGraph.strongChromaticIndex`, `Good`, `localEdges`,
-`RegularSet`, `NoTri`, `NoSquare`, `Fan`, `outside`, `remote`, `wings` and `PairDK`) are those of
-the files whose text `Challenge.lean` copies. There is no `sorry`, `admit` or `native_decide` in
-this file or in anything it imports, and the ten theorems depend only on `propext`,
-`Classical.choice` and `Quot.sound` (`scripts/lean_gate.py` checks this out of band).
+(`Erdos149/Triangle.lean`). The twenty-one proof modules run from `Erdos149/Pinned.lean` to
+`Erdos149/Seven.lean`; `Erdos149/Seven.lean` is the module added in version 0.3.0. The statements
+are the same as in `Challenge.lean`, in the same `variable` contexts, and the definitions they
+mention (`SimpleGraph.StronglyIndependent`, `SimpleGraph.IsStrongEdgeColoring`,
+`SimpleGraph.strongChromaticIndex`, `Good`, `localEdges`, `RegularSet`, `NoTri`, `NoSquare`, `Fan`,
+`outside`, `remote`, `wings` and `PairDK`) are those of the files whose text `Challenge.lean`
+copies. There is no `sorry`, `admit` or `native_decide` in this file or in anything it imports,
+and the thirteen theorems depend only on `propext`, `Classical.choice` and `Quot.sound`
+(`scripts/lean_gate.py` checks this out of band).
 -/
 
 @[expose] public section
@@ -41,8 +44,9 @@ section Components
 variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
   {d k : ℕ}
 
-/-- **Reduction to regular components**: if every `d`-regular connected component has a good
-`k`-edge-colouring and `(2d - 3)d < k`, then `G.strongChromaticIndex ≤ k`. -/
+/-- **Reduction to regular components**: for a graph of maximum degree at most `d ≥ 2`, if
+`(2d - 3)d < k` and every `d`-regular connected component has a good `k`-edge-colouring, then
+`G.strongChromaticIndex ≤ k`. Applied at `(d, k) = (6, 56)` and at `(7, 79)`. -/
 theorem regular_reduction (hd : G.maxDegree ≤ d) (lo : 2 ≤ d) (room : (2*d-3)*d < k)
     (solve : ∀ C : G.ConnectedComponent, (∀ x, G.connectedComponentMk x = C → G.degree x = d) →
       ∃ c : Sym2 V → Fin k, Good G (localEdges C) c) : G.strongChromaticIndex ≤ k :=
@@ -68,8 +72,9 @@ section Girth
 variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
   {C : G.ConnectedComponent} {d k : ℕ}
 
-/-- **Girth at least five**: a `d`-regular component (`d ≥ 3`) with no triangle and no `4`-cycle
-is `k`-edge-colourable when `(d-1)(d-1) + (d-1)d + 1 ≤ k`. -/
+/-- **Girth at least five**: a `d`-regular component (`d ≥ 3`) of a graph of maximum degree at
+most `d`, with no triangle and no `4`-cycle, is `k`-edge-colourable when `(2d - 3)d + 1 < k` and
+`(d-1)(d-1) + (d-1)d + 1 ≤ k`. Applied at `(d, k) = (6, 56)` and at `(7, 79)`. -/
 theorem girth_component (hd : G.maxDegree ≤ d) (lo : 3 ≤ d) (room : (2*d-3)*d + 1 < k)
     (bound : (d-1)*(d-1) + (d-1)*d + 1 ≤ k)
     (reg : ∀ x, G.connectedComponentMk x = C → G.degree x = d)
@@ -110,25 +115,56 @@ variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRe
   {C : G.ConnectedComponent} {d k : ℕ} {a x : V} {T : Finset V}
 
 /-- **Wings complete**: for a fan and `(d, k) ∈ {(6, 56), (7, 79)}`, the remote edges together
-with the wings of `T` have a good `k`-edge-colouring. -/
+with the wings of `T` have a good `k`-edge-colouring. A statement about one component, used at
+`(6, 56)` and at `(7, 79)`. -/
 theorem spoke_complete (H : Fan C d T) (dk : PairDK d k) :
     ∃ c : Sym2 V → Fin k, Good G (remote C T ∪ wings G T) c :=
   spoke_complete_thm H dk
 
-/-- **Triangle component**: a component of maximum degree at most `d ≥ 6` that contains a
-triangle, with `(d, k) ∈ {(6, 56), (7, 79)}`, is `k`-edge-colourable. -/
+/-- **Triangle component**: a `d`-regular component of a graph of maximum degree at most `d ≥ 6`
+that contains a triangle, with `(d, k) ∈ {(6, 56), (7, 79)}`, is `k`-edge-colourable. A statement
+about one component, used at `(6, 56)` and at `(7, 79)`. -/
 theorem triangle_component (H : Fan C d T) (dk : PairDK d k) :
     ∃ c : Sym2 V → Fin k, Good G (localEdges C) c :=
   triangle_component_thm H dk
 
-/-- **Fan existence**: a `d`-regular component (`d ≥ 6`) that contains a triangle contains a
-triangle `T` with `Fan C d T`. -/
+/-- **Fan existence**: a `d`-regular component (`d ≥ 6`) of a graph of maximum degree at most `d`
+that contains a triangle contains a triangle `T` with `Fan C d T`. -/
 theorem fan_exists (hd : G.maxDegree ≤ d) (lo : 6 ≤ d)
     (reg : ∀ x, G.connectedComponentMk x = C → G.degree x = d) (tri : ¬ NoTri C) :
     ∃ T, Fan C d T :=
   fan_exists_thm hd lo reg tri
 
 end Triangle
+
+section SevenComponents
+
+variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {C : G.ConnectedComponent}
+
+/-- **Triangle-free `7`-regular component**: it is `79`-edge-colourable. -/
+theorem seven_no_triangle (hd : G.maxDegree ≤ 7)
+    (reg : ∀ x, G.connectedComponentMk x = C → G.degree x = 7)
+    (tri : NoTri C) : ∃ c : Sym2 V → Fin 79, Good G (localEdges C) c :=
+  seven_no_triangle_thm hd reg tri
+
+/-- A graph of maximum degree at most `7` whose components are triangle-free has strong
+chromatic index at most `79`. -/
+theorem seven_triangle_free (hd : G.maxDegree ≤ 7) (h : ∀ C : G.ConnectedComponent, NoTri C) :
+    G.strongChromaticIndex ≤ 79 :=
+  seven_triangle_free_thm hd h
+
+end SevenComponents
+
+section Seven
+
+/-- **Strong chromatic index at most 79**: every finite simple graph of maximum degree at most
+`7` has strong chromatic index at most `79`. -/
+theorem degree_seven (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hd : G.maxDegree ≤ 7) : G.strongChromaticIndex ≤ 79 :=
+  degree_seven_thm V G hd
+
+end Seven
 
 end Erdos149
 
