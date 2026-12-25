@@ -35,7 +35,9 @@ project:
     fan, a remote-conflict bound of (d - 3)(d - 1) + (d - 1)d and a
     monochromatic set of d - 4 remote edges at a tight triangle vertex (a
     pair at d = 6, a triple at d = 7) complete the colouring for
-    (d, k) = (6, 56) and (7, 79). The uniform bound of version 0.4.0 uses the
+    (d, k) = (6, 56) and (7, 79). The uniform bound (introduced in version
+    0.4.0; version 0.4.1 is a wording- and metadata-only update with identical
+    Lean sources and comparator configuration) uses the
     same machinery at k = 2d² - 2d - 6 for every d >= 8: the rooted scheme
     then has a slack of d - 8, so that the witness set of the demand number
     supplies the precoloured branch matching through an exchange bound and a
@@ -58,22 +60,43 @@ project:
     upstream file) with 6 and 56, with 7 and 79, and with 8 and 106 in place
     of 3 and 10; Erdos149.uniform_bound is the same quantification with a
     general maximum degree d >= 8 in place of 3 and the bound 2d*d - 2*d - 6
-    in place of 10. The bound 56 improves the bound 57 of Runze Wang
-    (arXiv:2609.33945). The unrestricted bound at Δ = 7 given by Brooks'
-    theorem is 2Δ(Δ - 1) = 84; the bound 79 improves it. The internal stage
-    Erdos149.girth_component proves again, for d-regular components of girth
-    at least 5, the bound 2d² - 3d + 2 that Zang (arXiv:1510.00785) proved for
-    graphs of girth at least 5. Tomás Correia's Zenodo preprint
-    (zenodo:25408224) claims 55 at Δ = 6 and 78 at Δ = 7 without a
-    formalization; our bounds are the strongest kernel-verified ones, not the
-    strongest claimed ones (that preprint also claims 105 at Δ = 8); the
-    same preprint and the Peng–Wu preprint (zenodo:25033813) claim stronger
-    uniform bounds in prose (min(2d² - 3d + 1 for d <= 16, floor(1.91 d²)),
-    that is 2d² - 3d + 1 for 5 <= d <= 16, 2d² - 3d for 17 <= d <= 33 and
-    floor(1.91 d²) from d = 34 on; and 5Δ²/4 + O(Δ log Δ) for all Δ), so the
-    uniform bound of version 0.4.0 is the strongest kernel-verified uniform
-    bound below Brooks' bound, not the strongest claimed one. The conjectured
-    bounds 45 at Δ = 6 and 58 at Δ = 7 and the general conjecture remain open.
+    in place of 10. The bound 56 improves the published bound 57 of Runze Wang
+    (arXiv:2609.33945). The published unrestricted bound at Δ = 7 given by
+    Brooks' theorem is 2Δ(Δ - 1) = 84; the bound 79 improves it. The internal
+    stage Erdos149.girth_component proves again, for d-regular components of
+    girth at least 5, the bound 2d² - 3d + 2 that Zang (arXiv:1510.00785)
+    proved for graphs of girth at least 5. In unrefereed prose without a
+    proof-assistant formalization, Tomás Correia's Zenodo preprint
+    (zenodo:25408224, with a Python verification suite and formalization
+    listed as pending) claims sharper explicit finite-degree bounds:
+    min(2d² - 3d + 1 for d <= 16, floor(1.91 d²)) for d >= 5 (specifically
+    2d² - 3d + 1 for 5 <= d <= 16, giving 55 at Δ = 6, 78 at Δ = 7 and 105 at
+    Δ = 8; 2d² - 3d for 17 <= d <= 33; and floor(1.91 d²) for d >= 34).
+    Separately, the unrefereed Peng–Wu Zenodo preprint (zenodo:25033813, in
+    prose without a formalization) claims the conjectured bound for
+    Δ >= 10^1000 and an asymptotic upper bound 5Δ²/4 + O(Δ log Δ) with an
+    unspecified implied constant; that asymptotic expression is smaller than
+    2Δ² - 2Δ - 6 as Δ -> infinity, but without an explicit error constant it
+    does not establish which bound is smaller at a given intermediate degree
+    such as Δ = 8, in contrast to explicit finite-degree bounds such as
+    Brooks' 2Δ(Δ - 1), Correia's unrefereed finite-degree claim 2d² - 3d + 1,
+    and our kernel-checked uniform bound 2d² - 2d - 6 for all d >= 8. In our
+    documented searches conducted on 20, 21, 24 and 25 December 2026 across
+    GitHub (repositories and code), google-deepmind/formal-conjectures
+    (files, issues, PRs and BoltonBailey/formal-conjectures-ai-review), the
+    Palomar Registry, erdosproblemaday.com, erdosproblems.com /
+    teorth/erdosproblems, erdosproblems.ai, arXiv, Zenodo, OEIS and web
+    search, covering the intermediate unrestricted degrees Δ in {6, 7, 8} and
+    the explicit uniform range 8 <= Δ < 1275 before large-Δ asymptotic
+    thresholds, no stronger matching Lean 4 formalization was found at the
+    search date. A separate Lean 4 development
+    (methuku-git-hub/erdos-nesetril-lean) targets sufficiently large maximum
+    degree Δ; accordingly, our intermediate-degree search does not establish
+    a global ranking of formalized or uniform bounds across all degrees, and
+    any comparison beyond the searched sources and intermediate degree ranges
+    is qualified because the broader literature was not exhaustively
+    surveyed. The conjectured bounds 45 at Δ = 6, 58 at Δ = 7, 80 at Δ = 8
+    and the general conjecture remain open.
   authors:
     - "Nicolas Fernando Martini"
   responsible_maintainers:
@@ -115,16 +138,34 @@ sources:
       six below the bound 2d(d - 1) of Brooks' theorem at every d >= 8 (the
       published explicit unrestricted bound there for d < 1275); the
       repository does not import or depend on any listed proof. The problem
-      itself, including the bounds 45 at Δ = 6 and 58 at Δ = 7, was not
-      solved in the sources listed (checked on 20 December 2026 across
-      teorth/erdosproblems, google-deepmind/formal-conjectures, the Palomar
-      Registry, arXiv, Zenodo, GitHub and web search; rechecked on 21
-      December 2026; checked again on 24 December 2026 for the degree-7
-      bound; and run live again on 24 December 2026 at 18:51 UTC, rechecked
-      at 20:19 UTC, for the uniform bound, finding no kernel proof of a
-      uniform bound below Brooks' bound for any 8 <= Δ < 1275; every source
-      answered each time). This was not a full literature search, so novelty
-      beyond these sources is not established.
+      itself, including the bounds 45 at Δ = 6, 58 at Δ = 7 and 80 at Δ = 8,
+      was not solved in the sources searched. Our documented searches were
+      conducted on 20 December 2026, rechecked on 21 December 2026, repeated
+      on 24 December 2026 (including live runs at 18:51 UTC and 20:19 UTC) and
+      rerun live on 25 December 2026 at 03:09 UTC across GitHub (repositories
+      and code), google-deepmind/formal-conjectures (files, issues, PRs and
+      BoltonBailey/formal-conjectures-ai-review audits/PRs), the Palomar
+      Registry, erdosproblemaday.com, erdosproblems.com /
+      teorth/erdosproblems, erdosproblems.ai, arXiv, Zenodo, OEIS and web
+      search (every source answered). Within those searched sources and the
+      intermediate unrestricted degree ranges Δ in {6, 7, 8} and explicit
+      uniform 8 <= Δ < 1275 before large-Δ asymptotic thresholds, no stronger
+      matching Lean 4 formalization was found at the search date (specifically
+      none below 56 at Δ = 6, none below 79 at Δ = 7, and no explicit uniform
+      Lean 4 bound below Brooks' 2Δ(Δ - 1) across 8 <= Δ < 1275). A separate
+      Lean 4 development (methuku-git-hub/erdos-nesetril-lean) addresses
+      sufficiently large maximum degree Δ, so this intermediate-degree search
+      does not establish a global ranking of formalized or uniform bounds
+      across all degrees. In unrefereed prose without formalization, Correia
+      (zenodo:25408224) claims sharper explicit finite-degree bounds (55 at
+      Δ = 6, 78 at Δ = 7, 105 at Δ = 8, and min(2d² - 3d + 1_{d <= 16},
+      floor(1.91 d²)) for d >= 5), while Peng and Wu (zenodo:25033813) claim
+      an asymptotic bound 5Δ²/4 + O(Δ log Δ) with an unspecified implied
+      constant (which is asymptotically smaller as Δ -> infinity but does not
+      establish which bound is smaller at a given intermediate degree such as
+      Δ = 8). This was not an exhaustive literature search, so novelty and any
+      ranking beyond the searched sources and intermediate degree ranges are
+      not established.
   - title: "Erdős Problem #149"
     contributors:
       - name: "Paul Erdős"
@@ -225,10 +266,15 @@ sources:
     note: >-
       Zenodo preprint (version 4.2.0, 13 December 2026, DOI
       10.5281/zenodo.25033813) whose abstract claims the conjectured bound for
-      Δ >= 10^1000 and, for all Δ >= 1, chi'_s(G) <= 5Δ²/4 + O(Δ log Δ) with an
-      unspecified constant, in prose without a formalization. Not used, not
-      checked by us; the uniform bound 2d² - 2d - 6 of version 0.4.0 is weaker
-      than this claim and is stated as the strongest kernel-verified one.
+      Δ >= 10^1000 and an asymptotic upper bound chi'_s(G) <= 5Δ²/4 + O(Δ log Δ)
+      with an unspecified implied constant, in prose without a formalization.
+      Not used and not checked by us; the cited asymptotic expression is
+      smaller than our explicit kernel-checked uniform bound 2d² - 2d - 6 as
+      Δ -> infinity, but because the implied constant is unspecified it does
+      not establish which bound is smaller at a given intermediate degree such
+      as Δ = 8 (distinct from explicit finite-degree bounds such as Brooks'
+      2Δ(Δ - 1), Correia's unrefereed finite-degree claim 2d² - 3d + 1 for
+      5 <= d <= 16, and our explicit uniform bound 2d² - 2d - 6 for d >= 8).
   - title: "On strong edge-coloring of graphs with maximum degree 6"
     contributors:
       - name: "Xiaolei Lu"
@@ -415,8 +461,16 @@ review:
     on a clean export, validated this file against the live schema, and raised
     documentation, metadata and preflight-request-id items only; those were
     corrected in a pass that changed no Lean statement or proof body (only
-    docstrings and comments in Lean files). No human expert has reviewed
-    the Lean source.
+    docstrings and comments in Lean files). Version 0.4.1 (25 December 2026)
+    is a wording- and metadata-only update following Palomar editorial review
+    of version 0.4.0: it narrows searched-scope claims in this file, README.md
+    and CITATION.cff to the documented sources and intermediate degree ranges
+    (acknowledging methuku-git-hub/erdos-nesetril-lean for sufficiently large
+    Δ and qualifying any ranking beyond the searched scope), distinguishes
+    Peng–Wu's asymptotic 5Δ²/4 + O(Δ log Δ) estimate from explicit
+    finite-degree bounds, and bumps the preflight request id to pal149pref04;
+    all 31 .lean files and comparator.json are byte-identical to version
+    0.4.0. No human expert has reviewed the Lean source.
 
 alignment:
   namespace: "Erdos149"
