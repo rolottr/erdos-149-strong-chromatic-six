@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Strong Chromatic Index at Most 56 for Maximum Degree at Most 6 and at Most 79 for Maximum Degree at Most 7 (Erdős Problem #149)"
+title: "Strong Chromatic Index at Most 56 for Maximum Degree at Most 6, at Most 79 for Maximum Degree at Most 7, and at Most 2Δ² - 2Δ - 6 for Every Maximum Degree at Least 8 (Erdős Problem #149)"
 type: software
-version: "0.3.0"
+version: "0.4.0"
 date-released: "2026-12-24"
 license: "Apache-2.0"
 repository-code: "https://github.com/rolottr/erdos-149-strong-chromatic-six"
@@ -14,16 +14,29 @@ authors:
 abstract: >-
   Independent, self-contained Lean 4 kernel-verified proofs that every finite simple
   graph G of maximum degree at most 6 has strong chromatic index at most 56
-  (Erdos149.degree_six) and every finite simple graph G of maximum degree at most 7
-  has strong chromatic index at most 79 (Erdos149.degree_seven), with zero extra
-  structural hypotheses and standard axioms only. The thirteen headline theorems are
-  stated in Challenge.lean and proved in Solution.lean (version 0.3.0, Lean and
-  Mathlib v4.37.0) for registry submission. The bound 56 strictly improves Runze
+  (Erdos149.degree_six), every finite simple graph G of maximum degree at most 7
+  has strong chromatic index at most 79 (Erdos149.degree_seven), and (version 0.4.0)
+  every finite simple graph G of maximum degree at most d has strong chromatic index
+  at most 2d^2 - 2d - 6 for every integer d >= 8 (Erdos149.uniform_bound; 106 at
+  d = 8, Erdos149.degree_eight), with zero extra
+  structural hypotheses and standard axioms only. The fifteen headline theorems are
+  stated in Challenge.lean and proved in Solution.lean (version 0.4.0, Lean and
+  Mathlib v4.37.0) for registry submission. The uniform bound improves, by 6 at every
+  Δ >= 8 (106 against 112 at Δ = 8), the bound 2Δ(Δ - 1) of Brooks' theorem, which is
+  the published explicit unrestricted bound on 8 <= Δ < 1275 (the refereed asymptotic
+  bounds need Δ sufficiently large, and the conjectured bound is claimed only for
+  Δ >= 1275). Tomás Correia's preprint
+  (min(2d^2 - 3d + 1 for d <= 16, floor(1.91 d^2)): 2d^2 - 3d + 1 for 5 <= d <= 16,
+  2d^2 - 3d for 17 <= d <= 33, floor(1.91 d^2) from d = 34 on, so 105 at d = 8) and
+  the Peng–Wu preprint (zenodo:25033813, 5Δ²/4 + O(Δ log Δ) for all Δ) claim stronger
+  uniform bounds in prose, so this is the strongest kernel-verified uniform bound,
+  not the strongest claimed one. The bound 56 strictly improves Runze
   Wang's September 2026 arXiv bound of 57 (arXiv:2609.33945, which had improved 60);
   the bound 79 improves the published unrestricted bound 2Δ(Δ - 1) = 84 at Δ = 7.
   Tomás Correia's 19 December 2026 Zenodo preprint (doi:10.5281/zenodo.25408224,
-  prose + Python suite, proof-assistant formalization pending) claims 55 at Δ = 6
-  and 78 at Δ = 7; the bounds here are the strongest kernel-verified ones. Both
+  prose + Python suite, proof-assistant formalization pending) claims 55 at Δ = 6,
+  78 at Δ = 7 and 105 at Δ = 8; the bounds here (56, 79, and 106 at Δ = 8 under the
+  uniform bound 2d^2 - 2d - 6) are the strongest kernel-verified ones. All three
   results are partial results toward the Erdős–Nešetřil conjecture (Erdős Problem
   #149). Definitions match google-deepmind/formal-conjectures
   (StrongEdgeColouring.lean at commit ecc6eb8fff91580c0a16ad135adae1d1323b2c35)

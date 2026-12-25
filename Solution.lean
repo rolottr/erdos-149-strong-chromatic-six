@@ -2,24 +2,28 @@ module
 
 public import Erdos149.Six
 public import Erdos149.Seven
+public import Erdos149.Uniform
 
 /-!
-# Solution: Erdős Problem #149 — strong chromatic index at most 56 (Δ ≤ 6) and 79 (Δ ≤ 7)
+# Solution: Erdős Problem #149 — strong chromatic index at most 56 (Δ ≤ 6), 79 (Δ ≤ 7), and 2d² − 2d − 6 for every `d ≥ 8`
 
-Proves the thirteen theorems stated in `Challenge.lean`. Each proof is the corresponding theorem of
+Proves the fifteen theorems stated in `Challenge.lean`. Each proof is the corresponding theorem of
 the project: `degree_six_thm` (`Erdos149/Six.lean`), `degree_seven_thm`, `seven_no_triangle_thm`
 and `seven_triangle_free_thm` (`Erdos149/Seven.lean`), `regular_reduction_thm`
 (`Erdos149/Components.lean`), `six_irregular_thm` (`Erdos149/Order.lean`), `girth_component_thm`
 and `six_girth_thm` (`Erdos149/Girth.lean`), `six_no_triangle_thm` and `six_triangle_free_thm`
 (`Erdos149/Square.lean`), `spoke_complete_thm`, `triangle_component_thm` and `fan_exists_thm`
-(`Erdos149/Triangle.lean`). The twenty-one proof modules run from `Erdos149/Pinned.lean` to
-`Erdos149/Seven.lean`; `Erdos149/Seven.lean` is the module added in version 0.3.0. The statements
+(`Erdos149/Triangle.lean`), and `uniform_bound_thm` and `degree_eight_thm`
+(`Erdos149/Uniform.lean`, version 0.4.0). The twenty-six proof modules run from
+`Erdos149/Pinned.lean` to `Erdos149/Uniform.lean`; `Erdos149/Seven.lean` is the module added in
+version 0.3.0 and `Erdos149/Colour.lean`, `Erdos149/RootSlack.lean`, `Erdos149/SquareUniform.lean`,
+`Erdos149/TriangleUniform.lean` and `Erdos149/Uniform.lean` are the modules added in version 0.4.0. The statements
 are the same as in `Challenge.lean`, in the same `variable` contexts, and the definitions they
 mention (`SimpleGraph.StronglyIndependent`, `SimpleGraph.IsStrongEdgeColoring`,
 `SimpleGraph.strongChromaticIndex`, `Good`, `localEdges`, `RegularSet`, `NoTri`, `NoSquare`, `Fan`,
 `outside`, `remote`, `wings` and `PairDK`) are those of the files whose text `Challenge.lean`
 copies. There is no `sorry`, `admit` or `native_decide` in this file or in anything it imports,
-and the thirteen theorems depend only on `propext`, `Classical.choice` and `Quot.sound`
+and the fifteen theorems depend only on `propext`, `Classical.choice` and `Quot.sound`
 (`scripts/lean_gate.py` checks this out of band).
 -/
 
@@ -46,7 +50,8 @@ variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRe
 
 /-- **Reduction to regular components**: for a graph of maximum degree at most `d ≥ 2`, if
 `(2d - 3)d < k` and every `d`-regular connected component has a good `k`-edge-colouring, then
-`G.strongChromaticIndex ≤ k`. Applied at `(d, k) = (6, 56)` and at `(7, 79)`. -/
+`G.strongChromaticIndex ≤ k`. Applied at `(d, k) = (6, 56)`, at `(7, 79)` and at `(d, k) = (d, 2d² − 2d − 6)` for every
+`d ≥ 8`. -/
 theorem regular_reduction (hd : G.maxDegree ≤ d) (lo : 2 ≤ d) (room : (2*d-3)*d < k)
     (solve : ∀ C : G.ConnectedComponent, (∀ x, G.connectedComponentMk x = C → G.degree x = d) →
       ∃ c : Sym2 V → Fin k, Good G (localEdges C) c) : G.strongChromaticIndex ≤ k :=
@@ -74,7 +79,8 @@ variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRe
 
 /-- **Girth at least five**: a `d`-regular component (`d ≥ 3`) of a graph of maximum degree at
 most `d`, with no triangle and no `4`-cycle, is `k`-edge-colourable when `(2d - 3)d + 1 < k` and
-`(d-1)(d-1) + (d-1)d + 1 ≤ k`. Applied at `(d, k) = (6, 56)` and at `(7, 79)`. -/
+`(d-1)(d-1) + (d-1)d + 1 ≤ k`. Applied at `(d, k) = (6, 56)`, at `(7, 79)` and at `(d, k) = (d, 2d² − 2d − 6)` for every
+`d ≥ 8`. -/
 theorem girth_component (hd : G.maxDegree ≤ d) (lo : 3 ≤ d) (room : (2*d-3)*d + 1 < k)
     (bound : (d-1)*(d-1) + (d-1)*d + 1 ≤ k)
     (reg : ∀ x, G.connectedComponentMk x = C → G.degree x = d)
@@ -165,6 +171,22 @@ theorem degree_seven (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.
   degree_seven_thm V G hd
 
 end Seven
+
+section Uniform
+
+/-- **A uniform bound for every maximum degree `d ≥ 8`**: every finite simple graph of maximum
+degree at most `d` has strong chromatic index at most `2d² - 2d - 6` (`106` at `d = 8`). -/
+theorem uniform_bound (d : ℕ) (hd : 8 ≤ d) (V : Type) [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (h : G.maxDegree ≤ d) : G.strongChromaticIndex ≤ 2*d*d - 2*d - 6 :=
+  uniform_bound_thm d hd V G h
+
+/-- **Strong chromatic index at most 106**: every finite simple graph of maximum degree at most
+`8` has strong chromatic index at most `106`. -/
+theorem degree_eight (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hd : G.maxDegree ≤ 8) : G.strongChromaticIndex ≤ 106 :=
+  degree_eight_thm V G hd
+
+end Uniform
 
 end Erdos149
 

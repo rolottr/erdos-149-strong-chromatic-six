@@ -4,9 +4,12 @@ public import Solution
 
 /-!
 Out-of-band statement check: confirms in the Lean kernel that `Erdos149.degree_six` (declared in
-`Solution.lean` from `degree_six_thm`) and `Erdos149.degree_seven` (declared in `Solution.lean`
-from `degree_seven_thm`) are theorems whose types are definitionally equal to the exact unrestricted
-strong chromatic index statements at maximum degree at most 6 and at most 7:
+`Solution.lean` from `degree_six_thm`), `Erdos149.degree_seven` (declared in `Solution.lean` from
+`degree_seven_thm`), `Erdos149.uniform_bound` (declared in `Solution.lean` from
+`uniform_bound_thm`) and `Erdos149.degree_eight` (declared in `Solution.lean` from
+`degree_eight_thm`) are theorems whose types are definitionally equal to the exact unrestricted
+strong chromatic index statements at maximum degree at most 6, at most 7, at most 8, and uniformly
+at most `2d² − 2d − 6` for every maximum degree `d ≥ 8`:
 
   `∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],`
   `  G.maxDegree ≤ 6 → G.strongChromaticIndex ≤ 56`
@@ -14,8 +17,15 @@ strong chromatic index statements at maximum degree at most 6 and at most 7:
   `∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],`
   `  G.maxDegree ≤ 7 → G.strongChromaticIndex ≤ 79`
 
+  `∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],`
+  `  G.maxDegree ≤ 8 → G.strongChromaticIndex ≤ 106`
+
+  `∀ (d : ℕ) (hd : 8 ≤ d) (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],`
+  `  G.maxDegree ≤ d → G.strongChromaticIndex ≤ 2*d*d - 2*d - 6`
+
 The check is made by declarations that the kernel has to accept (not by reading `#print axioms`
-output or by a meta-level `isDefEq`), and `#print axioms` lists the axioms each theorem depends on.
+output or by a meta-level `isDefEq`), and `#print axioms` lists the axioms each theorem depends on
+(all four depend on `propext`, `Classical.choice` and `Quot.sound` only).
 Run with `lake env lean scripts/lean/CheckStatement.lean` after `lake build Solution`.
 -/
 
@@ -59,3 +69,36 @@ private example :
 
 -- The axioms the theorem depends on: must be a subset of propext, Classical.choice, Quot.sound.
 #print axioms Erdos149.degree_seven
+
+-- The same checks for `Erdos149.uniform_bound` (declared in `Solution.lean` from
+-- `uniform_bound_thm`): the uniform statement for every maximum degree `d ≥ 8`.
+
+private def expectedStatementUniform : Prop :=
+  ∀ (d : ℕ), 8 ≤ d → ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
+    G.maxDegree ≤ d → G.strongChromaticIndex ≤ 2 * d * d - 2 * d - 6
+
+private example : expectedStatementUniform :=
+  fun (d : ℕ) (hd : 8 ≤ d) (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (h : G.maxDegree ≤ d) => Erdos149.uniform_bound d hd V G h
+
+private example :
+    ∀ (d : ℕ) (_hd : 8 ≤ d) (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
+      G.maxDegree ≤ d → G.strongChromaticIndex ≤ 2*d*d - 2*d - 6 :=
+  Erdos149.uniform_bound
+
+#print axioms Erdos149.uniform_bound
+
+-- The same checks for `Erdos149.degree_eight`: the exact unrestricted Δ ≤ 8 statement.
+
+private def expectedStatementEight : Prop :=
+  ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
+    G.maxDegree ≤ 8 → G.strongChromaticIndex ≤ 106
+
+private example : expectedStatementEight := Erdos149.degree_eight
+
+private example :
+    ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
+      G.maxDegree ≤ 8 → G.strongChromaticIndex ≤ 106 :=
+  Erdos149.degree_eight
+
+#print axioms Erdos149.degree_eight

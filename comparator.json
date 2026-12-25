@@ -14,7 +14,9 @@
     "Erdos149.triangle_component",
     "Erdos149.seven_no_triangle",
     "Erdos149.seven_triangle_free",
-    "Erdos149.degree_seven"
+    "Erdos149.degree_seven",
+    "Erdos149.uniform_bound",
+    "Erdos149.degree_eight"
   ],
   "permitted_axioms": [
     "propext",

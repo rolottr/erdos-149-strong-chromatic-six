@@ -2,25 +2,30 @@
 version: "v0.4"
 
 project:
-  name: "Strong Chromatic Index at Most 56 for Maximum Degree at Most 6 and at Most 79 for Maximum Degree at Most 7 (Erdős Problem #149)"
+  name: "Strong Chromatic Index at Most 56 for Maximum Degree at Most 6, at Most 79 for Maximum Degree at Most 7, and at Most 2Δ² − 2Δ − 6 for Every Maximum Degree Δ ≥ 8 (Erdős Problem #149)"
   description: >-
     Erdős Problem #149 is the Erdős–Nešetřil conjecture that every finite
     simple graph G of maximum degree Δ satisfies sq(G) <= (5/4) Δ² when Δ is
     even (45 at Δ = 6) and sq(G) <= (5Δ² - 2Δ + 1)/4 when Δ is odd (58 at
     Δ = 7); it is open and is not claimed. This entry proves in Lean 4
-    (Mathlib only) two unconditional upper bounds: sq(G) <= 56 for every
-    finite simple graph G with Δ(G) <= 6 (Erdos149.degree_six) and sq(G) <= 79
+    (Mathlib only) unconditional upper bounds: sq(G) <= 56 for every
+    finite simple graph G with Δ(G) <= 6 (Erdos149.degree_six), sq(G) <= 79
     for every finite simple graph G with Δ(G) <= 7 (Erdos149.degree_seven),
-    with no connectivity, regularity, girth, density, bipartiteness or
-    triangle-freeness hypothesis. Thirteen statements are compared:
-    degree_six and degree_seven, the main theorems; regular_reduction, which
+    and the uniform bound sq(G) <= 2d² - 2d - 6 for every integer d >= 8 and
+    every finite simple graph G with Δ(G) <= d (Erdos149.uniform_bound; 106
+    at d = 8, also compared as Erdos149.degree_eight), with no connectivity,
+    regularity, girth, density, bipartiteness or triangle-freeness
+    hypothesis. Fifteen statements are compared: degree_six, degree_seven,
+    uniform_bound and degree_eight, the main theorems; regular_reduction, which
     reduces a graph of maximum degree at most d (d >= 2) to its d-regular
     connected components when (2d - 3)d < k (its applications here are
-    (d, k) = (6, 56) and (7, 79)); six_irregular, the case of a graph with no
+    (d, k) = (6, 56), (7, 79) and (d, 2d² - 2d - 6) for every d >= 8);
+    six_irregular, the case of a graph with no
     6-regular vertex set; girth_component and six_girth, the case of
     components without triangles or 4-cycles, where an independent
     transversal of the d branches gives a monochromatic matching that saves
-    d - 1 colours on the root's spokes (five at d = 6, six at d = 7);
+    d - 1 colours on the root's spokes (five at d = 6, six at d = 7, and d - 1
+    at every d >= 8);
     six_no_triangle and six_triangle_free, the triangle-free 6-regular case
     with 4-cycles; seven_no_triangle and seven_triangle_free, the
     triangle-free 7-regular case, where the demand number 4 is closed by a
@@ -30,15 +35,30 @@ project:
     fan, a remote-conflict bound of (d - 3)(d - 1) + (d - 1)d and a
     monochromatic set of d - 4 remote edges at a tight triangle vertex (a
     pair at d = 6, a triple at d = 7) complete the colouring for
-    (d, k) = (6, 56) and (7, 79). The definitions
+    (d, k) = (6, 56) and (7, 79). The uniform bound of version 0.4.0 uses the
+    same machinery at k = 2d² - 2d - 6 for every d >= 8: the rooted scheme
+    then has a slack of d - 8, so that the witness set of the demand number
+    supplies the precoloured branch matching through an exchange bound and a
+    degeneracy colouring (SquareUniform.lean), and at a triangle a semi-tight
+    vertex (every wing with at least limit - 2 remote conflicts) has pairwise
+    non-adjacent outside neighbours with d - 3 fresh branch vertices each,
+    which gives one precoloured remote edge per outside neighbour and three
+    light wings (TriangleUniform.lean). It improves, by 6 at every Δ >= 8
+    (106 against 112 at Δ = 8), the bound 2Δ(Δ - 1) of Brooks' theorem,
+    which is the published explicit unrestricted bound on 8 <= Δ < 1275 (the
+    refereed asymptotic bounds need Δ sufficiently large, and the conjectured
+    bound is claimed only for Δ >= 1275). The definitions
     SimpleGraph.StronglyIndependent, SimpleGraph.IsStrongEdgeColoring and
     SimpleGraph.strongChromaticIndex are those of
     google-deepmind/formal-conjectures at commit
     ecc6eb8fff91580c0a16ad135adae1d1323b2c35, byte for byte, and
-    Erdos149.degree_six and Erdos149.degree_seven use the quantification of
-    the cubic case Erdos149.erdos_149.variants.max_degree_le_three (a
-    statement only in the upstream file) with 6 and 56, and with 7 and 79,
-    in place of 3 and 10. The bound 56 improves the bound 57 of Runze Wang
+    Erdos149.degree_six, Erdos149.degree_seven and Erdos149.degree_eight use
+    the quantification of the cubic case
+    Erdos149.erdos_149.variants.max_degree_le_three (a statement only in the
+    upstream file) with 6 and 56, with 7 and 79, and with 8 and 106 in place
+    of 3 and 10; Erdos149.uniform_bound is the same quantification with a
+    general maximum degree d >= 8 in place of 3 and the bound 2d*d - 2*d - 6
+    in place of 10. The bound 56 improves the bound 57 of Runze Wang
     (arXiv:2609.33945). The unrestricted bound at Δ = 7 given by Brooks'
     theorem is 2Δ(Δ - 1) = 84; the bound 79 improves it. The internal stage
     Erdos149.girth_component proves again, for d-regular components of girth
@@ -46,8 +66,14 @@ project:
     graphs of girth at least 5. Tomás Correia's Zenodo preprint
     (zenodo:25408224) claims 55 at Δ = 6 and 78 at Δ = 7 without a
     formalization; our bounds are the strongest kernel-verified ones, not the
-    strongest claimed ones. The conjectured bounds 45 at Δ = 6 and 58 at Δ = 7
-    and the general conjecture remain open.
+    strongest claimed ones (that preprint also claims 105 at Δ = 8); the
+    same preprint and the Peng–Wu preprint (zenodo:25033813) claim stronger
+    uniform bounds in prose (min(2d² - 3d + 1 for d <= 16, floor(1.91 d²)),
+    that is 2d² - 3d + 1 for 5 <= d <= 16, 2d² - 3d for 17 <= d <= 33 and
+    floor(1.91 d²) from d = 34 on; and 5Δ²/4 + O(Δ log Δ) for all Δ), so the
+    uniform bound of version 0.4.0 is the strongest kernel-verified uniform
+    bound below Brooks' bound, not the strongest claimed one. The conjectured
+    bounds 45 at Δ = 6 and 58 at Δ = 7 and the general conjecture remain open.
   authors:
     - "Nicolas Fernando Martini"
   responsible_maintainers:
@@ -60,37 +86,45 @@ classification:
   msc2020: ["05C15", "05C35", "05C70", "68V20"]
 
 sources:
-  - title: "Strong chromatic index at most 56 for graphs of maximum degree at most 6 and at most 79 for graphs of maximum degree at most 7: the proof formalized in this repository"
+  - title: "Strong chromatic index at most 56 for graphs of maximum degree at most 6, at most 79 for graphs of maximum degree at most 7, and at most 2d² - 2d - 6 for every maximum degree d >= 8: the proof formalized in this repository"
     type: "original-proof"
     relationship: "other"
-    location: "README.md, Erdos149/Pinned.lean to Erdos149/Seven.lean, Challenge.lean, Solution.lean"
+    location: "README.md, Erdos149/Pinned.lean to Erdos149/Uniform.lean, Challenge.lean, Solution.lean"
     note: >-
       The informal account is the Mathematical proof section of README.md; the
-      Lean sources hold the proofs (twenty-one modules under Erdos149/, with
-      the thirteen compared theorems declared in Solution.lean over their
+      Lean sources hold the proofs (twenty-six modules under Erdos149/, with
+      the fifteen compared theorems declared in Solution.lean over their
       backing theorems). The argument is elementary and self-contained: a
       component-wise reduction to d-regular components, a root-and-branch
       precolouring for the triangle-free case split on the presence of a
       4-cycle, and a triangle-fan argument with a remote-conflict bound and a
       monochromatic set of d - 4 remote edges (a pair at d = 6, a triple at
       d = 7) for the case with a triangle; the module Erdos149/Seven.lean
-      (version 0.3.0) closes the case of the demand number 4 at d = 7. It is
-      ours and is not taken from the sources listed below. One internal stage
+      (version 0.3.0) closes the case of the demand number 4 at d = 7; the
+      modules Erdos149/Colour.lean, RootSlack.lean, SquareUniform.lean,
+      TriangleUniform.lean and Uniform.lean (version 0.4.0) give the uniform
+      bound 2d² - 2d - 6 for every d >= 8. It is ours and is not taken from
+      the sources listed below. One internal stage
       overlaps a known bound: Erdos149.girth_component proves, for d-regular
       components of girth at least 5, the same bound 2d² - 3d + 2 that Zang
       (2015) proved for graphs of girth at least 5 (see that source); the
       repository does not rely on that paper and the two arguments have not
       been compared. The bound 56 is one below the bound 57 of Runze Wang
-      listed below, and the bound 79 is five below the bound 2d(d - 1) = 84
-      that Brooks' theorem gives at d = 7; the repository does not import or
-      depend on any listed proof. The problem itself, including the bounds
-      45 at Δ = 6 and 58 at Δ = 7, was not solved in the sources listed
-      (checked on 20 December 2026 across teorth/erdosproblems,
-      google-deepmind/formal-conjectures, the Palomar Registry, arXiv, Zenodo,
-      GitHub and web search; rechecked on 21 December 2026; and checked again
-      on 24 December 2026 for the degree-7 bound, with every source
-      answering). This was not a full literature search, so novelty beyond
-      these sources is not established.
+      listed below, the bound 79 is five below the bound 2d(d - 1) = 84 that
+      Brooks' theorem gives at d = 7, and the uniform bound 2d² - 2d - 6 is
+      six below the bound 2d(d - 1) of Brooks' theorem at every d >= 8 (the
+      published explicit unrestricted bound there for d < 1275); the
+      repository does not import or depend on any listed proof. The problem
+      itself, including the bounds 45 at Δ = 6 and 58 at Δ = 7, was not
+      solved in the sources listed (checked on 20 December 2026 across
+      teorth/erdosproblems, google-deepmind/formal-conjectures, the Palomar
+      Registry, arXiv, Zenodo, GitHub and web search; rechecked on 21
+      December 2026; checked again on 24 December 2026 for the degree-7
+      bound; and run live again on 24 December 2026 at 18:51 UTC, rechecked
+      at 20:19 UTC, for the uniform bound, finding no kernel proof of a
+      uniform bound below Brooks' bound for any 8 <= Δ < 1275; every source
+      answered each time). This was not a full literature search, so novelty
+      beyond these sources is not established.
   - title: "Erdős Problem #149"
     contributors:
       - name: "Paul Erdős"
@@ -124,8 +158,11 @@ sources:
       scripts/check_upstream.py). The quantification of the cubic case
       Erdos149.erdos_149.variants.max_degree_le_three, a statement left with
       sorry in the upstream file, is the one used by Erdos149.degree_six, with
-      6 and 56 in place of 3 and 10, and by Erdos149.degree_seven, with 7 and
-      79 in place of 3 and 10 (a textual comparison, not a Lean proof). The
+      6 and 56 in place of 3 and 10, by Erdos149.degree_seven, with 7 and 79
+      in place of 3 and 10, by Erdos149.degree_eight, with 8 and 106 in place
+      of 3 and 10, and, with a general maximum degree d >= 8 in place of 3 and
+      the bound 2d*d - 2*d - 6 in place of 10, by Erdos149.uniform_bound (a
+      textual comparison, not a Lean proof). The
       repository does not import formal-conjectures.
   - title: "Strong edge coloring of graphs with maximum degree 6"
     contributors:
@@ -152,11 +189,13 @@ sources:
       (DOI 10.5281/zenodo.25408224, companion repository
       Toolbloxindex/solved-problems), claiming chi'_s(G) <= min(2d² - 3d +
       1_{d <= 16}, floor(191 d² / 100)) for d >= 5, in particular 55 at d = 6,
-      with a proof-assistant formalization listed as pending. The same
+      78 at d = 7 and 105 at d = 8 (the minimum is 2d² - 3d for 17 <= d <= 33
+      and floor(191 d² / 100) from d = 34 on), with a proof-assistant
+      formalization listed as pending. The same
       preprint lists the published unrestricted explicit bounds as 21 at
       Δ = 4, 37 at Δ = 5, 57 at Δ = 6 and 2Δ(Δ - 1) for Δ >= 7, and claims
       78 at d = 7. Not used, not checked by us, and not a formalization; our
-      entry proves 79 at Δ <= 7, one above that claim.
+      entry proves 79 at Δ <= 7 and 106 at Δ <= 8, each one above that claim.
   - title: "The Strong Chromatic Index of graphs with maximum degree Δ"
     contributors:
       - name: "Chuanyun Zang"
@@ -173,6 +212,23 @@ sources:
       same bound 2d² - 3d + 2 for d-regular components of girth at least 5
       (56 at d = 6, 79 at d = 7); the entry does not rely on this preprint and
       the two arguments have not been compared. Not used and not checked by us.
+  - title: "The Erdős–Nešetřil conjecture for large maximum degree: exact parity-sharp strong edge coloring, reciprocal strong clique inequality, and induced five-cycles"
+    contributors:
+      - name: "Qian Peng"
+        role: "author"
+      - name: "Peiwei Wu"
+        role: "author"
+    type: "preprint"
+    location: "https://zenodo.org/records/25033813"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Zenodo preprint (version 4.2.0, 13 December 2026, DOI
+      10.5281/zenodo.25033813) whose abstract claims the conjectured bound for
+      Δ >= 10^1000 and, for all Δ >= 1, chi'_s(G) <= 5Δ²/4 + O(Δ log Δ) with an
+      unspecified constant, in prose without a formalization. Not used, not
+      checked by us; the uniform bound 2d² - 2d - 6 of version 0.4.0 is weaker
+      than this claim and is stated as the strongest kernel-verified one.
   - title: "On strong edge-coloring of graphs with maximum degree 6"
     contributors:
       - name: "Xiaolei Lu"
@@ -200,7 +256,8 @@ related_formalizations:
     note: >-
       Lean 4 formalization of the large-Δ regime of the Erdős–Nešetřil
       conjecture. Independent of this entry; not imported and not checked by
-      us. It yields no bound for unrestricted Δ <= 6.
+      us. It concerns the large-Δ regime only and yields no bound for
+      unrestricted Δ <= 7 or for the explicit intermediate range 8 <= Δ < 1275.
   - id: "https://github.com/James-Software/erdos-149"
     relationship: "independent"
     note: >-
@@ -209,29 +266,37 @@ related_formalizations:
 
 status:
   scope: >-
-    Thirteen compared theorems: Erdos149.degree_six (sq(G) <= 56 for every
+    Fifteen compared theorems: Erdos149.degree_six (sq(G) <= 56 for every
     finite simple graph G with Δ(G) <= 6), Erdos149.degree_seven (sq(G) <= 79
-    for every finite simple graph G with Δ(G) <= 7), regular_reduction,
+    for every finite simple graph G with Δ(G) <= 7), Erdos149.uniform_bound
+    (sq(G) <= 2d² - 2d - 6 for every integer d >= 8 and every finite simple
+    graph G with Δ(G) <= d), Erdos149.degree_eight (106 at Δ <= 8),
+    regular_reduction,
     six_irregular, girth_component, six_girth, six_no_triangle,
     six_triangle_free, seven_no_triangle, seven_triangle_free, fan_exists,
-    spoke_complete and triangle_component, stated in Challenge.lean and proved
-    in Solution.lean from the backing theorems degree_six_thm (Six.lean),
-    degree_seven_thm, seven_no_triangle_thm and seven_triangle_free_thm
-    (Seven.lean), regular_reduction_thm (Components.lean), six_irregular_thm
+    spoke_complete and triangle_component,
+    stated in Challenge.lean and proved in Solution.lean from the backing
+    theorems degree_six_thm (Six.lean), degree_seven_thm,
+    seven_no_triangle_thm and seven_triangle_free_thm (Seven.lean),
+    uniform_bound_thm and degree_eight_thm (Uniform.lean),
+    regular_reduction_thm (Components.lean), six_irregular_thm
     (Order.lean), girth_component_thm and six_girth_thm (Girth.lean),
     six_no_triangle_thm and six_triangle_free_thm (Square.lean),
     spoke_complete_thm, triangle_component_thm and fan_exists_thm
     (Triangle.lean). Zero sorry in Solution.lean and in every file it imports,
-    zero native_decide, standard axioms only; the thirteen sorry in
+    zero native_decide, standard axioms only; the fifteen sorry in
     Challenge.lean are the deliberate statement holes. Further theorems and
-    the supporting lemmas are proved in the twenty-one project modules and are
+    the supporting lemmas are proved in the twenty-six project modules and are
     not part of the Comparator configuration. The result is a partial result:
     it does not prove the conjectured bounds 45 at Δ = 6 and 58 at Δ = 7 or
-    the general Erdős–Nešetřil conjecture erdos_149, all of which remain open,
-    and it claims no bound for Δ >= 8: the generic statements regular_reduction,
-    girth_component, fan_exists, spoke_complete and triangle_component are
-    stated for general d and k and are combined into complete results at
-    d = 6 and d = 7 only. The internal stages girth_component and six_girth
+    the general Erdős–Nešetřil conjecture erdos_149, all of which remain open;
+    the complete results are the bounds 56 at Δ <= 6, 79 at Δ <= 7 and
+    2d² - 2d - 6 at Δ <= d for every d >= 8, while the generic statements
+    regular_reduction, girth_component, fan_exists, spoke_complete and
+    triangle_component are stated for general d and k: regular_reduction and
+    girth_component are applied at (d, k) = (6, 56), (7, 79) and
+    (d, 2d² - 2d - 6) for every d >= 8, and fan_exists, spoke_complete and
+    triangle_component at (d, k) = (6, 56) and (7, 79). The internal stages girth_component and six_girth
     prove the same bound 2d² - 3d + 2 as Zang (2015) for d-regular components
     of girth at least 5, by the argument of this repository.
   sorry_count: 0
@@ -261,15 +326,21 @@ automation:
         comparator.json, the preflight workflow and this file, and corrected
         the author metadata. A further GLM 5.4 session (version 0.3.0) found
         and formalized the degree-7 step (Seven.lean) after testing it on
-        small cases with exact arithmetic and planted faults. The kernel
-        checks, not the agents, are what the results rest on.
+        small cases with exact arithmetic and planted faults. A further
+        GLM 5.4 session (version 0.4.0) found and formalized the uniform
+        bound for every d >= 8 (Colour.lean, RootSlack.lean,
+        SquareUniform.lean, TriangleUniform.lean, Uniform.lean) after a
+        live prior-work search and a Gate 0 record with eleven direction-aware
+        planted faults (research packet 149_uniform_1224 of the authors'
+        working repository). The kernel checks, not the agents, are what the
+        results rest on.
       prompting_notes: >-
         The work was done in an Erdős-problem campaign by several agents with
         a coordinating agent. The author set up and supervised the campaign
         and decided on publication. The Lean proofs and the scripts were
         written by the agents.
   notes: >-
-    All proof obligations of Solution.lean and of the twenty-one files it imports
+    All proof obligations of Solution.lean and of the twenty-six files it imports
     are checked by Lean's kernel. The matching of the three upstream
     definitions is a byte-for-byte comparison made by scripts/check_upstream.py
     (SHA-256 digests of the pinned reference copies and of the definition
@@ -277,12 +348,15 @@ automation:
 
 fidelity:
   divergences: >-
-    The entry proves sq(G) <= 56 for Δ(G) <= 6 and sq(G) <= 79 for Δ(G) <= 7,
-    not the conjectured bounds 45 at Δ = 6 and 58 at Δ = 7 and not the general
-    statement Erdos149.erdos_149; all of these stay open.
-    Erdos149.degree_six and Erdos149.degree_seven use the quantification of
-    Erdos149.erdos_149.variants.max_degree_le_three with 6 and 56 and with 7
-    and 79, and the definitions
+    The entry proves sq(G) <= 56 for Δ(G) <= 6, sq(G) <= 79 for Δ(G) <= 7
+    and sq(G) <= 2d² - 2d - 6 for Δ(G) <= d with d >= 8, not the conjectured
+    bounds 45 at Δ = 6 and 58 at Δ = 7 and not the general statement
+    Erdos149.erdos_149; all of these stay open.
+    Erdos149.degree_six, Erdos149.degree_seven and Erdos149.degree_eight use
+    the quantification of Erdos149.erdos_149.variants.max_degree_le_three with
+    6 and 56, with 7 and 79, and with 8 and 106, and Erdos149.uniform_bound
+    uses it with a general maximum degree d >= 8 and the bound 2d*d - 2*d - 6
+    in place of 3 and 10, and the definitions
     of the strong chromatic index are reproduced byte for byte from
     StrongEdgeColouring.lean at commit
     ecc6eb8fff91580c0a16ad135adae1d1323b2c35. The repository does not bridge
@@ -292,8 +366,10 @@ fidelity:
     Challenge.lean rather than imported; the text is identical to the project
     files. The compared statements fan_exists, spoke_complete and
     triangle_component are generic in d >= 6 and are only instantiated at
-    (d, k) = (6, 56) and (7, 79) through PairDK; the entry claims the bounds
-    56 at Δ <= 6 and 79 at Δ <= 7 only. The girth-5 stages girth_component
+    (d, k) = (6, 56) and (7, 79) through PairDK, while regular_reduction and
+    girth_component are applied at (d, k) = (6, 56), (7, 79) and
+    (d, 2d² - 2d - 6) for every d >= 8; the entry claims the bounds
+    56 at Δ <= 6, 79 at Δ <= 7 and 2d² - 2d - 6 at Δ <= d for d >= 8 only. The girth-5 stages girth_component
     and six_girth coincide numerically with the girth-5 bound of Zang (2015).
 
 review:
@@ -302,6 +378,7 @@ review:
     - "Gemini (blind mathematical review, blind Lean statement-fidelity audit)"
     - "Codex (proof development and self-review)"
     - "Gemini (version 0.3.0: independent proof-blind statement check and independent cross-family blind adversarial review of the degree-7 module, 24 December 2026)"
+    - "Gemini (version 0.4.0: independent proof-blind statement check and independent cross-family blind adversarial review of the five uniform-bound modules, 24 December 2026)"
   notes: >-
     Independent blind mathematical review (no objection found) and an
     independent blind Lean upstream-statement fidelity audit (pass, zero
@@ -324,7 +401,22 @@ review:
     mathematics or the Lean proofs, replayed verify.sh, the Comparator, con-ron
     and nanoda themselves, and raised documentation and metadata items only;
     those were corrected in a pass that changed no Lean statement or proof
-    body. No human expert has reviewed the Lean source.
+    body. The version 0.4.0 uniform modules passed the same mechanical gate
+    (build, leanchecker kernel replay of every local module, the out-of-band
+    axiom audit, the kernel definitional-equality checks of
+    Erdos149.uniform_bound and Erdos149.degree_eight, the Comparator and the
+    second-kernel replay). On 24 December 2026 two independent cross-family
+    reviews of version 0.4.0 by Gemini sessions, a proof-blind statement check
+    (formal statements pass: upstream match and non-vacuous) and a blind
+    adversarial review (no objection to the mathematics, the five new Lean
+    modules, the Gate 0 verifier or the kernel replays), re-executed the Gate 0
+    verifier outside the author's directory with identical script and output
+    digests, replayed verify.sh, the Comparator, con-ron and nanoda themselves
+    on a clean export, validated this file against the live schema, and raised
+    documentation, metadata and preflight-request-id items only; those were
+    corrected in a pass that changed no Lean statement or proof body (only
+    docstrings and comments in Lean files). No human expert has reviewed
+    the Lean source.
 
 alignment:
   namespace: "Erdos149"
@@ -334,7 +426,7 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Applies degree_six_thm (Erdos149/Six.lean)."
-    - source: "Component-wise reduction: for a graph of maximum degree at most d (d >= 2) with (2d - 3)d < k in which every d-regular connected component has a good k-edge-colouring, sq(G) <= k; applied at (d, k) = (6, 56) in degree_six and at (7, 79) in degree_seven"
+    - source: "Component-wise reduction: for a graph of maximum degree at most d (d >= 2) with (2d - 3)d < k in which every d-regular connected component has a good k-edge-colouring, sq(G) <= k; applied at (d, k) = (6, 56) in degree_six, at (7, 79) in degree_seven and at (d, 2d² - 2d - 6) for every d >= 8 in uniform_bound"
       lean: "Erdos149.regular_reduction"
       module: "Solution"
       status: "proved"
@@ -344,7 +436,7 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Applies six_irregular_thm (Erdos149/Order.lean)."
-    - source: "Strong k-edge-coloring for a d-regular component of a graph of maximum degree at most d (d >= 3) with no triangle and no 4-cycle, when (2d-3)d + 1 < k and (d-1)(d-1) + (d-1)d + 1 <= k; applied at (d, k) = (6, 56) and (7, 79)"
+    - source: "Strong k-edge-coloring for a d-regular component of a graph of maximum degree at most d (d >= 3) with no triangle and no 4-cycle, when (2d-3)d + 1 < k and (d-1)(d-1) + (d-1)d + 1 <= k; applied at (d, k) = (6, 56), (7, 79) and (d, 2d² - 2d - 6) for every d >= 8"
       lean: "Erdos149.girth_component"
       module: "Solution"
       status: "proved"
@@ -387,6 +479,16 @@ alignment:
       lean: "Erdos149.degree_seven"
       module: "Solution"
       status: "proved"
+    - source: "sq(G) <= 2d² - 2d - 6 for every integer d >= 8 and every finite simple graph G with maxDegree <= d"
+      lean: "Erdos149.uniform_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Applies uniform_bound_thm (Erdos149/Uniform.lean); 106 at d = 8."
+    - source: "sq(G) <= 106 for every finite simple graph G with maxDegree <= 8"
+      lean: "Erdos149.degree_eight"
+      module: "Solution"
+      status: "proved"
+      note: "uniform_bound at d = 8 (degree_eight_thm, Erdos149/Uniform.lean)."
     - source: "Strong 79-edge-coloring of every 7-regular component of a graph of maxDegree <= 7 with no triangle"
       lean: "Erdos149.seven_no_triangle"
       module: "Solution"
@@ -406,6 +508,14 @@ alignment:
     - source: "Triangle-free graphs of maxDegree <= 7 (backing theorem of Erdos149.seven_triangle_free)"
       lean: "Erdos149.seven_triangle_free_thm"
       module: "Erdos149.Seven"
+      status: "proved"
+    - source: "Uniform bound for every maximum degree d >= 8 (backing theorem of Erdos149.uniform_bound)"
+      lean: "Erdos149.uniform_bound_thm"
+      module: "Erdos149.Uniform"
+      status: "proved"
+    - source: "Maximum degree 8 (backing theorem of Erdos149.degree_eight)"
+      lean: "Erdos149.degree_eight_thm"
+      module: "Erdos149.Uniform"
       status: "proved"
     - source: "Reduction to regular components (backing theorem of Erdos149.regular_reduction)"
       lean: "Erdos149.regular_reduction_thm"
@@ -574,6 +684,46 @@ alignment:
     - source: "Six precoloured branch edges with at most three colours give 4 + (number of colours) <= 1 + 6"
       lean: "Erdos149.paint_six"
       module: "Erdos149.Seven"
+      status: "proved"
+    - source: "Degeneracy colouring: with 1 <= a, the selected vertices are a-colourable when |I| <= a or mass < a(a + 1)"
+      lean: "Erdos149.colour_deg"
+      module: "Erdos149.Colour"
+      status: "proved"
+    - source: "Degeneracy colouring with a third way out: a >= 2, |I| <= a + 1 and no triangle among the selected vertices"
+      lean: "Erdos149.colour_gen"
+      module: "Erdos149.Colour"
+      status: "proved"
+    - source: "With no triangle among the selected vertices and mass <= 14 they are 3-colourable"
+      lean: "Erdos149.colour_tf14"
+      module: "Erdos149.Colour"
+      status: "proved"
+    - source: "The rooted scheme with slack: a precoloured branch matching with |J| + |col P| <= l + 1 + |P| + q(w) extends when (d-1)² + (d-1)d + 1 + l <= k"
+      lean: "Erdos149.regular_root_slack"
+      module: "Erdos149.RootSlack"
+      status: "proved"
+    - source: "The selection at slack d - 8: if d - 6 <= r < d and J0 has r + q(w) <= |J0| for all its members, a precoloured branch matching with r + |col P| <= (d - 7) + |P| exists"
+      lean: "Erdos149.square_paint_uniform"
+      module: "Erdos149.SquareUniform"
+      status: "proved"
+    - source: "For d >= 8, a d-regular component of maximum degree d with no triangle and a 4-cycle is (2d² - 2d - 6)-edge-colourable"
+      lean: "Erdos149.square_component_uniform"
+      module: "Erdos149.SquareUniform"
+      status: "proved"
+    - source: "The semi-tight fan: a wing with at least limit - 2 remote conflicts has d - 3 fresh branch vertices, every branch vertex outside T and outside(a), and pairwise non-adjacent outside neighbours"
+      lean: "Erdos149.fan_bound2"
+      module: "Erdos149.TriangleUniform"
+      status: "proved"
+    - source: "One precoloured remote edge per outside neighbour of a semi-tight triangle vertex, d - 2 edges in at most d - 5 colours, seen by every wing of the vertex"
+      lean: "Erdos149.select_all"
+      module: "Erdos149.TriangleUniform"
+      status: "proved"
+    - source: "For d >= 8, a d-regular component of maximum degree d with a triangle is (2d² - 2d - 6)-edge-colourable"
+      lean: "Erdos149.triangle_component_uniform"
+      module: "Erdos149.TriangleUniform"
+      status: "proved"
+    - source: "For d >= 8, every d-regular connected component of a graph of maximum degree d is (2d² - 2d - 6)-edge-colourable"
+      lean: "Erdos149.uniform_component"
+      module: "Erdos149.Uniform"
       status: "proved"
 
 acknowledgements: >-

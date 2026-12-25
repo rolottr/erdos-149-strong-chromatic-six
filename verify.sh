@@ -51,7 +51,7 @@ for name in ("StronglyIndependent", "IsStrongEdgeColoring", "strongChromaticInde
     assert decl(pinned, name) == decl(challenge, name), f"Challenge.lean: definition {name} differs from Erdos149/Pinned.lean"
 print("PASS: the three upstream definitions are identical in Erdos149/Pinned.lean and Challenge.lean")
 
-# 2. the ten project definitions reached by the thirteen statements: Challenge.lean == source file
+# 2. the ten project definitions reached by the fifteen statements: Challenge.lean == source file
 defs = {"Good": "Erdos149/Greedy.lean", "localEdges": "Erdos149/Components.lean",
         "RegularSet": "Erdos149/Order.lean", "NoTri": "Erdos149/Paint.lean",
         "NoSquare": "Erdos149/Paint.lean", "Fan": "Erdos149/Fan.lean", "outside": "Erdos149/Fan.lean",
@@ -61,14 +61,15 @@ for name, source in defs.items():
     assert decl(src, name) == decl(challenge, name), f"Challenge.lean: definition {name} differs from {source}"
 print("PASS: the ten project definitions are identical in Challenge.lean and the project files")
 
-# 3. the thirteen statements: Challenge.lean == Solution.lean == backing theorem
+# 3. the fifteen statements: Challenge.lean == Solution.lean == backing theorem
 backing = {"degree_six": "Erdos149/Six.lean", "regular_reduction": "Erdos149/Components.lean",
            "six_irregular": "Erdos149/Order.lean", "girth_component": "Erdos149/Girth.lean",
            "six_girth": "Erdos149/Girth.lean", "six_no_triangle": "Erdos149/Square.lean",
            "six_triangle_free": "Erdos149/Square.lean", "spoke_complete": "Erdos149/Triangle.lean",
            "triangle_component": "Erdos149/Triangle.lean", "fan_exists": "Erdos149/Triangle.lean",
            "degree_seven": "Erdos149/Seven.lean", "seven_no_triangle": "Erdos149/Seven.lean",
-           "seven_triangle_free": "Erdos149/Seven.lean"}
+           "seven_triangle_free": "Erdos149/Seven.lean", "uniform_bound": "Erdos149/Uniform.lean",
+           "degree_eight": "Erdos149/Uniform.lean"}
 c = {m.group(1): norm(m.group(2)) for m in
      re.finditer(r"(?m)^theorem (\w+) (.*?):= by\n  sorry$", challenge_text, re.S)}
 s = {m.group(1): norm(m.group(2)) for m in
@@ -80,7 +81,7 @@ for name in expected:
     m = re.search(r"(?m)^theorem " + name + r"_thm\b(.*?) :=", Path(backing[name]).read_text(encoding="utf-8"), re.S)
     assert m, f"{backing[name]}: missing {name}_thm"
     assert c[name] == s[name] == norm(m.group(1)), (name, c[name], s[name], norm(m.group(1)))
-print("PASS: the thirteen statements are identical in Challenge.lean, Solution.lean and the project files")
+print("PASS: the fifteen statements are identical in Challenge.lean, Solution.lean and the project files")
 PY
 
 tmpdir="$(mktemp -d)"
@@ -91,30 +92,31 @@ if [ ! -d ".lake/packages/mathlib/.lake/build" ]; then
   lake exe cache get || echo "(cache fetch unavailable; building from source)"
 fi
 
-echo "== elaborating Challenge.lean (exactly thirteen deliberate sorry warnings, nothing else)"
+echo "== elaborating Challenge.lean (exactly fifteen deliberate sorry warnings, nothing else)"
 rc=0
 lake env lean Challenge.lean > "$tmpdir/challenge.log" 2>&1 || rc=$?
 cat "$tmpdir/challenge.log"
 [ "$rc" -eq 0 ] || { echo "FAIL: Challenge.lean did not elaborate (exit $rc)"; exit 1; }
 n_sorry="$(grep -cE "declaration uses .sorry." "$tmpdir/challenge.log" || true)"
-[ "$n_sorry" -eq 13 ] || { echo "FAIL: expected 13 sorry warnings in Challenge.lean, found $n_sorry"; exit 1; }
+[ "$n_sorry" -eq 15 ] || { echo "FAIL: expected 15 sorry warnings in Challenge.lean, found $n_sorry"; exit 1; }
 if grep -E "error|warning" "$tmpdir/challenge.log" | grep -Ev "declaration uses .sorry." | grep -q .; then
   echo "FAIL: unexpected diagnostics in Challenge.lean"
   exit 1
 fi
-echo "PASS: Challenge.lean elaborates with exactly the thirteen statement holes"
+echo "PASS: Challenge.lean elaborates with exactly the fifteen statement holes"
 
-echo "== running Lean 4 gate (build of the 21 proof modules and Solution, leanchecker kernel replay, out-of-band axiom audit of the 26 theorems)"
+echo "== running Lean 4 gate (build of the 26 proof modules and Solution, leanchecker kernel replay, out-of-band axiom audit of the 30 theorems)"
 args=()
 for name in degree_six degree_seven seven_no_triangle seven_triangle_free regular_reduction \
     six_irregular six_girth girth_component six_no_triangle six_triangle_free fan_exists \
-    spoke_complete triangle_component; do
+    spoke_complete triangle_component uniform_bound degree_eight; do
   args+=(--theorem "Erdos149.${name}_thm" --theorem "Erdos149.${name}")
 done
 python3 -B scripts/lean_gate.py \
   --root "$PWD" \
   --module Erdos149.Six \
   --module Erdos149.Seven \
+  --module Erdos149.Uniform \
   --module Solution \
   "${args[@]}"
 
@@ -122,7 +124,7 @@ echo "== checking exact definitional equality of the headline theorem types (ker
 lake env lean scripts/lean/CheckStatement.lean > "$tmpdir/statement.log" 2>&1 || { cat "$tmpdir/statement.log"; echo "FAIL: CheckStatement.lean did not elaborate"; exit 1; }
 cat "$tmpdir/statement.log"
 if grep -qE "(^|:)error" "$tmpdir/statement.log"; then echo "FAIL: errors in CheckStatement.lean"; exit 1; fi
-for thm in degree_six degree_seven; do
+for thm in degree_six degree_seven uniform_bound degree_eight; do
   axline="$(grep -E "' depends on axioms" "$tmpdir/statement.log" | grep -F "Erdos149.${thm}'" || true)"
   case "$axline" in
     *"Erdos149.${thm}' depends on axioms: ["*"]"*)
