@@ -3,27 +3,34 @@ module
 public import Erdos149.Six
 public import Erdos149.Seven
 public import Erdos149.Uniform
+public import Erdos149.GirthFive
+public import Erdos149.TriangleFreeLinear
 
 /-!
-# Solution: Erdős Problem #149 — strong chromatic index at most 56 (Δ ≤ 6), 79 (Δ ≤ 7), and 2d² − 2d − 6 for every `d ≥ 8`
+# Solution: Erdős Problem #149 — strong chromatic index at most 56 (Δ ≤ 6), 79 (Δ ≤ 7), 2d² − 2d − 6 for every `d ≥ 8`, 2d² − 3d + 2 for girth at least 5 (`d ≥ 3`), and 2d² − 3d + 3 for every triangle-free graph with `d ≥ 5`
 
-Proves the fifteen theorems stated in `Challenge.lean`. Each proof is the corresponding theorem of
+Proves the seventeen theorems stated in `Challenge.lean`. Each proof is the corresponding theorem of
 the project: `degree_six_thm` (`Erdos149/Six.lean`), `degree_seven_thm`, `seven_no_triangle_thm`
 and `seven_triangle_free_thm` (`Erdos149/Seven.lean`), `regular_reduction_thm`
 (`Erdos149/Components.lean`), `six_irregular_thm` (`Erdos149/Order.lean`), `girth_component_thm`
 and `six_girth_thm` (`Erdos149/Girth.lean`), `six_no_triangle_thm` and `six_triangle_free_thm`
 (`Erdos149/Square.lean`), `spoke_complete_thm`, `triangle_component_thm` and `fan_exists_thm`
-(`Erdos149/Triangle.lean`), and `uniform_bound_thm` and `degree_eight_thm`
-(`Erdos149/Uniform.lean`, version 0.4.0). The twenty-six proof modules run from
-`Erdos149/Pinned.lean` to `Erdos149/Uniform.lean`; `Erdos149/Seven.lean` is the module added in
+(`Erdos149/Triangle.lean`), `uniform_bound_thm` and `degree_eight_thm`
+(`Erdos149/Uniform.lean`, version 0.4.0), `girth_five_bound_thm`
+(`Erdos149/GirthFive.lean`, version 0.5.0), and `triangle_free_bound_thm`
+(`Erdos149/TriangleFreeLinear.lean`, version 0.5.0). The thirty-one proof modules run from
+`Erdos149/Pinned.lean` to `Erdos149/TriangleFreeLinear.lean`; `Erdos149/Seven.lean` is the module added in
 version 0.3.0 and `Erdos149/Colour.lean`, `Erdos149/RootSlack.lean`, `Erdos149/SquareUniform.lean`,
-`Erdos149/TriangleUniform.lean` and `Erdos149/Uniform.lean` are the modules added in version 0.4.0. The statements
+`Erdos149/TriangleUniform.lean` and `Erdos149/Uniform.lean` are the modules added in version 0.4.0;
+`Erdos149/Chromatic.lean`, `Erdos149/GirthFive.lean`, `Erdos149/RootSlack2.lean`,
+`Erdos149/Transversal2.lean` and `Erdos149/TriangleFreeLinear.lean` are the modules added in
+version 0.5.0. The statements
 are the same as in `Challenge.lean`, in the same `variable` contexts, and the definitions they
 mention (`SimpleGraph.StronglyIndependent`, `SimpleGraph.IsStrongEdgeColoring`,
 `SimpleGraph.strongChromaticIndex`, `Good`, `localEdges`, `RegularSet`, `NoTri`, `NoSquare`, `Fan`,
 `outside`, `remote`, `wings` and `PairDK`) are those of the files whose text `Challenge.lean`
 copies. There is no `sorry`, `admit` or `native_decide` in this file or in anything it imports,
-and the fifteen theorems depend only on `propext`, `Classical.choice` and `Quot.sound`
+and the seventeen theorems depend only on `propext`, `Classical.choice` and `Quot.sound`
 (`scripts/lean_gate.py` checks this out of band).
 -/
 
@@ -187,6 +194,31 @@ theorem degree_eight (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.
   degree_eight_thm V G hd
 
 end Uniform
+
+section GirthFive
+
+/-- **Girth at least five, global form**: every finite simple graph of maximum degree at most
+`d` (`d ≥ 3`) whose connected components contain no triangle and no `4`-cycle has strong
+chromatic index at most `2d² - 3d + 2`. -/
+theorem girth_five_bound (d : ℕ) (hd : 3 ≤ d) (V : Type) [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (h : G.maxDegree ≤ d)
+    (girth : ∀ C : G.ConnectedComponent, NoTri C ∧ NoSquare C) :
+    G.strongChromaticIndex ≤ 2*d*d - 3*d + 2 :=
+  girth_five_bound_thm d hd V G h girth
+
+end GirthFive
+
+section TriangleFree
+
+/-- **A linear bound for triangle-free graphs**: for every integer `d ≥ 5`, every finite simple
+triangle-free graph of maximum degree at most `d` has strong chromatic index at most
+`2d² - 3d + 3`. -/
+theorem triangle_free_bound (d : ℕ) (hd : 5 ≤ d) (V : Type) [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (h : G.maxDegree ≤ d) (tri : ∀ C : G.ConnectedComponent, NoTri C) :
+    G.strongChromaticIndex ≤ 2*d*d - 3*d + 3 :=
+  triangle_free_bound_thm d hd V G h tri
+
+end TriangleFree
 
 end Erdos149
 

@@ -1,6 +1,6 @@
 name = "erdos_formal"
-version = "0.4.0"
-defaultTargets = ["Erdos149.Six", "Erdos149.Seven", "Erdos149.Uniform", "Challenge", "Solution"]
+version = "0.5.0"
+defaultTargets = ["Erdos149.Six", "Erdos149.Seven", "Erdos149.Uniform", "Erdos149.GirthFive", "Erdos149.TriangleFreeLinear", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"

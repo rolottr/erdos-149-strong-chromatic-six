@@ -1,4 +1,4 @@
-Erdős Problem #149 — Strong Chromatic Index Upper Bounds 56 for Maximum Degree at Most 6, 79 for Maximum Degree at Most 7, and 2Δ² − 2Δ − 6 for Every Maximum Degree Δ ≥ 8
+Erdős Problem #149 — Strong Chromatic Index Upper Bounds 56 for Maximum Degree at Most 6, 79 for Maximum Degree at Most 7, 2Δ² − 2Δ − 6 for Every Maximum Degree Δ ≥ 8, 2Δ² − 3Δ + 2 for Girth at Least 5 (Δ ≥ 3), and 2Δ² − 3Δ + 3 for Every Triangle-Free Graph of Maximum Degree Δ ≥ 5
 Copyright 2026 Nicolas Fernando Martini
 
 Original code, verification scripts, and Lean 4 proofs in this repository are
@@ -30,10 +30,18 @@ three definitions word for word so that it depends on Mathlib only, and `Solutio
 declares the public theorems `Erdos149.degree_six` (proved from `degree_six_thm` in
 `Erdos149/Six.lean`), `Erdos149.degree_seven` (proved from `degree_seven_thm` in
 `Erdos149/Seven.lean`), `Erdos149.uniform_bound` (proved from `uniform_bound_thm` in
-`Erdos149/Uniform.lean`) and `Erdos149.degree_eight` (proved from `degree_eight_thm` in
-`Erdos149/Uniform.lean`), whose statements use the quantification of
+`Erdos149/Uniform.lean`), `Erdos149.degree_eight` (proved from `degree_eight_thm` in
+`Erdos149/Uniform.lean`), `Erdos149.girth_five_bound` (proved from
+`girth_five_bound_thm` in `Erdos149/GirthFive.lean`, version 0.5.0) and
+`Erdos149.triangle_free_bound` (proved from
+`triangle_free_bound_thm` in `Erdos149/TriangleFreeLinear.lean`, version 0.5.0). The statements
+of the first, second, third and fourth use the quantification of
 `erdos_149.variants.max_degree_le_three` from `149.lean` with `6` and `56`, with `7`
 and `79`, with `8` and `106`, and (for `Erdos149.uniform_bound`) with a general maximum
-degree `d ≥ 8` in place of `3` and the bound `2d² − 2d − 6` in place of `10`. Every other
-file, including the proof modules `Erdos149/Pinned.lean` through `Erdos149/Uniform.lean`,
+degree `d ≥ 8` in place of `3` and the bound `2d² − 2d − 6` in place of `10`; the statement of
+`Erdos149.girth_five_bound` bounds only graphs whose connected components satisfy the
+project definitions `NoTri` and `NoSquare` (no triangle and no 4-cycle), and the statement of
+`Erdos149.triangle_free_bound` bounds only graphs whose connected components satisfy the
+project definition `NoTri` (no triangle). Every other
+file, including the proof modules `Erdos149/Pinned.lean` through `Erdos149/TriangleFreeLinear.lean`,
 is original work of this repository.

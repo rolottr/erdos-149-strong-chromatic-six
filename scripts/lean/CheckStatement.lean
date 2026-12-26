@@ -8,8 +8,11 @@ Out-of-band statement check: confirms in the Lean kernel that `Erdos149.degree_s
 `degree_seven_thm`), `Erdos149.uniform_bound` (declared in `Solution.lean` from
 `uniform_bound_thm`) and `Erdos149.degree_eight` (declared in `Solution.lean` from
 `degree_eight_thm`) are theorems whose types are definitionally equal to the exact unrestricted
-strong chromatic index statements at maximum degree at most 6, at most 7, at most 8, and uniformly
-at most `2d² − 2d − 6` for every maximum degree `d ≥ 8`:
+strong chromatic index statements at maximum degree at most 6, at most 7, at most 8, uniformly
+at most `2d² − 2d − 6` for every maximum degree `d ≥ 8`, and (from version 0.5.0)
+`Erdos149.girth_five_bound` and `Erdos149.triangle_free_bound` are theorems whose types are
+definitionally equal to the girth-at-least-five bound `2d² − 3d + 2` (`d ≥ 3`) and the
+triangle-free bound `2d² − 3d + 3` (`d ≥ 5`):
 
   `∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],`
   `  G.maxDegree ≤ 6 → G.strongChromaticIndex ≤ 56`
@@ -23,9 +26,12 @@ at most `2d² − 2d − 6` for every maximum degree `d ≥ 8`:
   `∀ (d : ℕ) (hd : 8 ≤ d) (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],`
   `  G.maxDegree ≤ d → G.strongChromaticIndex ≤ 2*d*d - 2*d - 6`
 
+  `∀ (d : ℕ), 5 ≤ d → ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],`
+  `  G.maxDegree ≤ d → (∀ C : G.ConnectedComponent, Erdos149.NoTri C) → G.strongChromaticIndex ≤ 2*d*d - 3*d + 3`
+
 The check is made by declarations that the kernel has to accept (not by reading `#print axioms`
 output or by a meta-level `isDefEq`), and `#print axioms` lists the axioms each theorem depends on
-(all four depend on `propext`, `Classical.choice` and `Quot.sound` only).
+(all six depend on `propext`, `Classical.choice` and `Quot.sound` only).
 Run with `lake env lean scripts/lean/CheckStatement.lean` after `lake build Solution`.
 -/
 
@@ -88,6 +94,31 @@ private example :
 
 #print axioms Erdos149.uniform_bound
 
+-- The same checks for `Erdos149.girth_five_bound` (declared in `Solution.lean` from
+-- `girth_five_bound_thm`): the girth-at-least-five statement for every maximum degree `d ≥ 3`.
+
+private def expectedStatementGirthFive : Prop :=
+  ∀ (d : ℕ), 3 ≤ d → ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
+    G.maxDegree ≤ d → (∀ C : G.ConnectedComponent, Erdos149.NoTri C ∧ Erdos149.NoSquare C) →
+    G.strongChromaticIndex ≤ 2 * d * d - 3 * d + 2
+
+private example : expectedStatementGirthFive :=
+  fun (d : ℕ) (hd : 3 ≤ d) (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (h : G.maxDegree ≤ d)
+    (girth : ∀ C : G.ConnectedComponent, Erdos149.NoTri C ∧ Erdos149.NoSquare C) =>
+    Erdos149.girth_five_bound d hd V G h girth
+
+private example :
+    ∀ (d : ℕ), 3 ≤ d → ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
+      G.maxDegree ≤ d → (∀ C : G.ConnectedComponent, Erdos149.NoTri C ∧ Erdos149.NoSquare C) →
+      G.strongChromaticIndex ≤ 2 * d * d - 3 * d + 2 :=
+  fun (d : ℕ) (hd : 3 ≤ d) (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (h : G.maxDegree ≤ d)
+    (girth : ∀ C : G.ConnectedComponent, Erdos149.NoTri C ∧ Erdos149.NoSquare C) =>
+    Erdos149.girth_five_bound d hd V G h girth
+
+#print axioms Erdos149.girth_five_bound
+
 -- The same checks for `Erdos149.degree_eight`: the exact unrestricted Δ ≤ 8 statement.
 
 private def expectedStatementEight : Prop :=
@@ -102,3 +133,26 @@ private example :
   Erdos149.degree_eight
 
 #print axioms Erdos149.degree_eight
+
+-- The same checks for `Erdos149.triangle_free_bound` (declared in `Solution.lean` from
+-- `triangle_free_bound_thm`): the triangle-free statement for every maximum degree `d ≥ 5`.
+
+private def expectedStatementTriangleFree : Prop :=
+  ∀ (d : ℕ), 5 ≤ d → ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
+    G.maxDegree ≤ d → (∀ C : G.ConnectedComponent, Erdos149.NoTri C) →
+    G.strongChromaticIndex ≤ 2 * d * d - 3 * d + 3
+
+private example : expectedStatementTriangleFree :=
+  fun (d : ℕ) (hd : 5 ≤ d) (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (h : G.maxDegree ≤ d) (tri : ∀ C : G.ConnectedComponent, Erdos149.NoTri C) =>
+    Erdos149.triangle_free_bound d hd V G h tri
+
+private example :
+    ∀ (d : ℕ), 5 ≤ d → ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
+      G.maxDegree ≤ d → (∀ C : G.ConnectedComponent, Erdos149.NoTri C) →
+      G.strongChromaticIndex ≤ 2 * d * d - 3 * d + 3 :=
+  fun (d : ℕ) (hd : 5 ≤ d) (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (h : G.maxDegree ≤ d) (tri : ∀ C : G.ConnectedComponent, Erdos149.NoTri C) =>
+    Erdos149.triangle_free_bound d hd V G h tri
+
+#print axioms Erdos149.triangle_free_bound

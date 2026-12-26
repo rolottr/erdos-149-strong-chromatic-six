@@ -22,7 +22,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-!
-# Challenge: Erdős Problem #149 — strong chromatic index at most 56 (Δ ≤ 6), 79 (Δ ≤ 7), and 2d² − 2d − 6 for every `d ≥ 8`
+# Challenge: Erdős Problem #149 — strong chromatic index at most 56 (Δ ≤ 6), 79 (Δ ≤ 7), 2d² − 2d − 6 for every `d ≥ 8`, 2d² − 3d + 2 for girth at least 5 (`d ≥ 3`), and 2d² − 3d + 3 for every triangle-free graph with `d ≥ 5`
 
 [Erdős Problem #149](https://www.erdosproblems.com/149) is the Erdős–Nešetřil conjecture that every
 finite simple graph `G` satisfies `G.strongChromaticIndex ≤ 5 / 4 * Δ(G)²` when the maximum degree
@@ -40,7 +40,7 @@ and `56`, `Erdos149.degree_seven` with `7` and `79`, and `Erdos149.degree_eight`
 `106`; `Erdos149.uniform_bound` is the same quantification with a general maximum degree `d ≥ 8`
 in place of `3` and the bound `2d² − 2d − 6` in place of `10`.
 
-This file states fifteen results of the repository; each is left as a `sorry` here and proved in
+This file states seventeen results of the repository; each is left as a `sorry` here and proved in
 `Solution.lean`. The definitions they mention are copied word for word from the project files
 (`Erdos149/Pinned.lean`, `Greedy.lean`, `Components.lean`, `Order.lean`, `Paint.lean`,
 `Fan.lean`, `Selective.lean`), each inside the `variable` context of its source file, so that this
@@ -53,6 +53,7 @@ file depends on Mathlib only (the same imports as those files).
 | `Erdos149.six_irregular` | a graph of maximum degree at most `6` with no `6`-regular vertex set has strong chromatic index at most `56` |
 | `Erdos149.six_girth` | a graph of maximum degree at most `6` whose components have no triangle and no `4`-cycle has strong chromatic index at most `56` |
 | `Erdos149.girth_component` | a `d`-regular component (`d ≥ 3`) of a graph of maximum degree at most `d`, with no triangle and no `4`-cycle, is `k`-edge-colourable when `(2d - 3)d + 1 < k` and `(d-1)(d-1) + (d-1)d + 1 ≤ k`; applied at `(d, k) = (6, 56)`, at `(7, 79)` and at `(d, 2d² − 2d − 6)` for every `d ≥ 8` |
+| `Erdos149.girth_five_bound` | every finite simple graph of maximum degree at most `d` (`d ≥ 3`) whose components have no triangle and no `4`-cycle has strong chromatic index at most `2d² − 3d + 2` (the global form of `Erdos149.girth_component`) |
 | `Erdos149.six_no_triangle` | a triangle-free `6`-regular component is `56`-edge-colourable |
 | `Erdos149.six_triangle_free` | a graph of maximum degree at most `6` whose components are triangle-free has strong chromatic index at most `56` |
 | `Erdos149.fan_exists` | a `d`-regular component of a graph of maximum degree at most `d ≥ 6` that contains a triangle contains a triangle `T` with `Fan C d T` |
@@ -60,6 +61,7 @@ file depends on Mathlib only (the same imports as those files).
 | `Erdos149.triangle_component` | a `d`-regular component of a graph of maximum degree at most `d ≥ 6` that contains a triangle, with `(d, k) ∈ {(6, 56), (7, 79)}`, is `k`-edge-colourable (a statement about one component; used at `(6, 56)` and at `(7, 79)`) |
 | `Erdos149.seven_no_triangle` | a triangle-free `7`-regular component is `79`-edge-colourable |
 | `Erdos149.seven_triangle_free` | a graph of maximum degree at most `7` whose components are triangle-free has strong chromatic index at most `79` |
+| `Erdos149.triangle_free_bound` | every finite simple graph of maximum degree at most `d` whose components are triangle-free (`d ≥ 5`) has strong chromatic index at most `2d² − 3d + 3` (version 0.5.0; a bound for triangle-free graphs only) |
 | `Erdos149.degree_seven` | every finite simple graph of maximum degree at most `7` has strong chromatic index at most `79` |
 | `Erdos149.uniform_bound` | for every integer `d ≥ 8`, every finite simple graph of maximum degree at most `d` has strong chromatic index at most `2d² − 2d − 6` |
 | `Erdos149.degree_eight` | every finite simple graph of maximum degree at most `8` has strong chromatic index at most `106` |
@@ -338,6 +340,27 @@ theorem uniform_bound (d : ℕ) (hd : 8 ≤ d) (V : Type) [Fintype V] (G : Simpl
 `8` has strong chromatic index at most `106`. -/
 theorem degree_eight (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (hd : G.maxDegree ≤ 8) : G.strongChromaticIndex ≤ 106 := by
+  sorry
+
+/-! ## Verbatim from `Erdos149/GirthFive.lean` -/
+
+/-- **Girth at least five, global form**: every finite simple graph of maximum degree at most
+`d` (`d ≥ 3`) whose connected components contain no triangle and no `4`-cycle has strong
+chromatic index at most `2d² - 3d + 2`. -/
+theorem girth_five_bound (d : ℕ) (hd : 3 ≤ d) (V : Type) [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (h : G.maxDegree ≤ d)
+    (girth : ∀ C : G.ConnectedComponent, NoTri C ∧ NoSquare C) :
+    G.strongChromaticIndex ≤ 2*d*d - 3*d + 2 := by
+  sorry
+
+/-! ## Verbatim from `Erdos149/TriangleFreeLinear.lean` -/
+
+/-- **A linear bound for triangle-free graphs**: for every integer `d ≥ 5`, every finite simple
+triangle-free graph of maximum degree at most `d` has strong chromatic index at most
+`2d² - 3d + 3`. -/
+theorem triangle_free_bound (d : ℕ) (hd : 5 ≤ d) (V : Type) [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (h : G.maxDegree ≤ d) (tri : ∀ C : G.ConnectedComponent, NoTri C) :
+    G.strongChromaticIndex ≤ 2*d*d - 3*d + 3 := by
   sorry
 
 end Erdos149
